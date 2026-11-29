@@ -86,7 +86,9 @@ A Pi Zero 2 W uses the same five-transistor stage on five GPIO pins. Add a USB m
 
 ## Suggested pin assignment
 
-To be confirmed when the first board is built. The firmware will keep these in one header file so a different board only needs that file changed.
+These are what the firmware uses, in `firmware/heystella/config.h`. They avoid the ESP32-S3's boot, USB and flash pins. Nobody has built a board with them yet. A Pi Pico or an Arduino uses pins 2 to 6 in the same order.
+
+Step-by-step assembly and testing is in [build-guide.md](build-guide.md).
 
 | Line | Joystick pin | ESP32-S3 GPIO |
 | --- | --- | --- |
@@ -97,6 +99,8 @@ To be confirmed when the first board is built. The firmware will keep these in o
 | Fire | 6 | 15 |
 
 ## What is not known yet
+
+- Whether the transistors switch on for a moment while the board resets. If they do, a 100k resistor from each board pin to ground fixes it.
 
 - Whether pin 7 can power the board.
 - Whether a ULN2003 is good enough on a real console.

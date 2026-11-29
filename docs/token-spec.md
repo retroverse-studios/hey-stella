@@ -106,6 +106,10 @@ Plain text over USB serial at 115200 baud, one command per line, so a serial ter
 | `T<hh>` | Send token `hh` in data mode. |
 | `?` | Reply with the firmware name and version. |
 
-The dongle answers `OK` or `ERR <reason>` to each line.
+The dongle answers `OK` or `ERR <reason>` to each line. Lines end in a newline, and a carriage return before it is ignored.
+
+- `T` lets go of any held lines first, waits 100 ms, then sends. Up to 8 tokens can wait in a queue. A ninth gets `ERR queue full`.
+- `J` while a token is being sent gets `ERR busy sending a token`.
+- `T00` gets an error, because token `$00` means no word.
 
 The host repeats the current `J` state once a second. If the dongle hears nothing for 5 seconds while a line is held, it releases everything. A crashed host should not leave a game stuck walking left.

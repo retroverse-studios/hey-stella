@@ -92,6 +92,8 @@ Build the transistor stage. Write firmware that takes joystick states over USB s
 
 Exit test: the same game, on a real console. Check with a multimeter that a pressed line reads below 0.4V at the port.
 
+**Status: firmware and build guide written, no board built.** The firmware is in [../firmware/](../firmware/). Its logic is tested on a computer and the host has driven it over a fake serial port. `heystella --check-dongle` presses each line in turn for testing a new build.
+
 ### Phase 2: data mode and a test ROM
 
 Firmware sends a token as two nibbles on the direction lines, with fire as the strobe. A small ROM reads it and shows the byte as two hex digits. The ROM can be tested in Stella with the keyboard before the dongle exists.
@@ -155,5 +157,6 @@ Exit test: plug in power and the joystick lead, say a word within five seconds o
 - [x] Publish the host as `heystella` on PyPI and put up a landing page.
 - [ ] Order parts for one dongle. The list is in [hardware.md](hardware.md).
 - [ ] Play a game by voice in Stella with a real microphone. This is the phase 0 exit test.
-- [ ] Phase 1 firmware: `J` and `T` commands on the ESP32-S3.
+- [x] Phase 1 and 2 firmware: `J` and `T` commands. Tested on a computer, never run on a board.
+- [ ] Build the first dongle by following [build-guide.md](build-guide.md), and fix the guide.
 - [ ] Settle the Spell Caster design now that the token path works.

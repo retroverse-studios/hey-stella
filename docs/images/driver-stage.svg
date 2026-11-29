@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Menlo, Consolas, monospace" font-size="14">
+  <title>One driver stage: a board pin switches an NPN transistor that pulls a joystick line to ground</title>
+  <rect width="760" height="300" fill="#ffffff"/>
+  <g fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- board pin to resistor -->
+    <path d="M110 150 H190"/>
+    <!-- resistor -->
+    <path d="M190 150 l8 -12 l16 24 l16 -24 l16 24 l16 -24 l16 24 l8 -12"/>
+    <!-- resistor to base -->
+    <path d="M286 150 H372"/>
+    <!-- transistor: base bar, circle, collector, emitter -->
+    <circle cx="396" cy="150" r="36"/>
+    <path d="M372 124 V176" stroke-width="4"/>
+    <path d="M372 138 L412 112 V60"/>
+    <path d="M372 162 L412 188 V240"/>
+    <!-- collector out to the joystick line -->
+    <path d="M412 60 H500"/>
+    <!-- emitter to ground rail -->
+    <path d="M412 240 H500"/>
+  </g>
+  <!-- emitter arrow -->
+  <path d="M412 188 L398.4 186.3 L404.9 176.2 Z" fill="#111"/>
+  <!-- junction dots -->
+  <circle cx="110" cy="150" r="4" fill="#111"/>
+  <circle cx="500" cy="60" r="4" fill="#111"/>
+  <circle cx="500" cy="240" r="4" fill="#111"/>
+  <g fill="#111">
+    <text x="20" y="145">board pin</text>
+    <text x="20" y="165" font-size="12" fill="#555">3.3V = pressed</text>
+    <text x="222" y="125">10k</text>
+    <text x="345" y="140" font-size="12">B</text>
+    <text x="420" y="100" font-size="12">C</text>
+    <text x="420" y="212" font-size="12">E</text>
+    <text x="330" y="205" font-size="12" fill="#555">NPN</text>
+    <text x="512" y="57">joystick line</text>
+    <text x="512" y="76" font-size="12" fill="#555">port pin 1, 2, 3, 4 or 6</text>
+    <text x="512" y="237">ground</text>
+    <text x="512" y="256" font-size="12" fill="#555">port pin 8 and board GND</text>
+  </g>
+</svg>

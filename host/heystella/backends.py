@@ -126,12 +126,19 @@ class SerialBackend:
 
     KEEPALIVE_S = 1.0
 
-    def __init__(self, device: str, baud: int = 115200):
+    def __init__(self, device: str, baud: int = 115200, wait_for_dongle: bool = False):
         import serial
 
         self.port = serial.Serial(device, baud, timeout=0.2, write_timeout=0.5)
+        if wait_for_dongle:
+            from .dongle import hello
+
+            version = hello(self.port)
+            print(f"Dongle: {version}" if version else f"No dongle answered on {device}. Carrying on anyway.")
         self.mask = 0
         self.last_sent = 0.0
+        self.unread = b""
+        self.errors: list[str] = []
 
     def _send(self, line: str) -> None:
         # No flush here. Waiting for the bytes to drain can block the whole loop
@@ -151,6 +158,24 @@ class SerialBackend:
         # repeat the state while anything is held.
         if self.mask and time.monotonic() - self.last_sent >= self.KEEPALIVE_S:
             self._send(f"J{self.mask:02X}")
+        self.read_replies()
+
+    def read_replies(self) -> list[str]:
+        """Take in whatever the dongle has said. Returns the new complaints.
+
+        The replies have to be read even when nobody cares about them. A board
+        with native USB stops running when the computer stops listening.
+        """
+        waiting = self.port.in_waiting
+        if not waiting:
+            return []
+        self.unread += self.port.read(waiting)
+        *lines, self.unread = self.unread.split(b"\n")
+        new = [text for text in (line.decode("ascii", "replace").strip() for line in lines) if text.startswith("ERR")]
+        for text in new:
+            print(f"  dongle: {text}")
+        self.errors += new
+        return new
 
     def close(self) -> None:
         self._send("J00")
@@ -164,5 +189,5 @@ def make(spec: str, port: str = "left"):
     if spec == "keys":
         return KeysBackend(port)
     if spec.startswith("serial:"):
-        return SerialBackend(spec.split(":", 1)[1])
+        return SerialBackend(spec.split(":", 1)[1], wait_for_dongle=True)
     raise ValueError(f"unknown backend {spec!r}. Use print, keys or serial:<device>")

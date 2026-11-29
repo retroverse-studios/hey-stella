@@ -5,6 +5,7 @@
     python -m heystella pitfall --backend keys        press keys in the Stella emulator
     python -m heystella pitfall --backend serial:/dev/tty.usbmodem101
     python -m heystella pitfall --input wav:take.wav  run a recording and report latency
+    python -m heystella --check-dongle /dev/tty.usbmodem101   test a newly built dongle
 """
 
 from __future__ import annotations
@@ -116,8 +117,21 @@ def main(argv=None) -> int:
     parser.add_argument("--input", default="mic", help="mic, text, or wav:<file>. Default mic")
     parser.add_argument("--model", help="Vosk model name or folder. Default is the small English model")
     parser.add_argument("--list", action="store_true", help="list the profiles and stop")
+    parser.add_argument("--check-dongle", metavar="DEVICE", help="press each joystick line in turn on the dongle at DEVICE, for testing a new build")
     parser.add_argument("--version", action="version", version=f"heystella {version()}")
     args = parser.parse_args(argv)
+
+    if args.check_dongle:
+        try:
+            from .dongle import check
+
+            return 0 if check(args.check_dongle) else 1
+        except ImportError:
+            print("That needs an extra package (serial). Install it with: pip install 'heystella[serial]'")
+            return 1
+        except OSError as error:
+            print(error)
+            return 1
 
     if args.list or not args.profile:
         for path in profile_paths(PROFILE_DIR):

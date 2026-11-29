@@ -43,6 +43,22 @@ jobs:
           test "$(heystella --list | wc -l)" -ge 5
           printf 'left\nfire\nstop\n' | heystella space-invaders --input text
 
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Protocol tests on this machine
+        run: |
+          c++ -std=c++11 -Wall -Wextra -Werror -I firmware/heystella firmware/test/test_protocol.cpp -o test_protocol
+          ./test_protocol
+      - name: Compile for the boards
+        run: |
+          pip install platformio
+          pio run -d firmware -e esp32s3 -e esp32s3-usb -e pico -e uno
+
   rom:
     runs-on: ubuntu-latest
     steps:

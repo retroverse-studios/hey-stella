@@ -15,8 +15,8 @@ The software half works on a computer. Nothing has touched a real console yet.
 | Host program that hears words and turns them into joystick actions | Works with typed input and with recorded speech. Not yet tried with a live microphone. |
 | Game profiles | 5 starter profiles. None played by a person yet. |
 | Token test ROM | Builds for NTSC and PAL. Reads all 255 token values correctly in an emulator. |
-| Dongle firmware | Not started |
-| Dongle hardware | Designed on paper. Not built. |
+| Dongle firmware | Written. Compiles and passes its tests on a computer. Never run on a board. |
+| Dongle hardware | Parts list and a step-by-step build guide. Nobody has built one. |
 | Spell Caster game | A sketch |
 
 ## How it works
@@ -54,7 +54,8 @@ A homebrew game can receive a number for each spoken word. This ROM shows the la
 | You want to | Read |
 | --- | --- |
 | See the whole plan | [docs/PLAN.md](docs/PLAN.md) |
-| Build the dongle | [docs/hardware.md](docs/hardware.md) |
+| Build the dongle | [docs/build-guide.md](docs/build-guide.md) |
+| Understand the circuit | [docs/hardware.md](docs/hardware.md) |
 | Add voice words for a game | [profiles/README.md](profiles/README.md) |
 | Add voice input to your homebrew | [docs/token-spec.md](docs/token-spec.md) |
 | Check where a fact came from | [docs/REFERENCES.md](docs/REFERENCES.md) |

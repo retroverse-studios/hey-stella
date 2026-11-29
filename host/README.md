@@ -50,7 +50,13 @@ This has not been tried yet. If you try it, please open an issue and say how it 
 heystella pitfall --backend serial:/dev/tty.usbmodem101
 ```
 
-The device name will differ on your machine. There is no dongle firmware yet, so this only matters once phase 1 exists.
+The device name will differ on your machine. The firmware is in [../firmware/](../firmware/).
+
+To test a newly built dongle, this presses each joystick line in turn for two seconds:
+
+```
+heystella --check-dongle /dev/tty.usbmodem101
+```
 
 ## Measure latency from a recording
 
@@ -74,6 +80,7 @@ say -o take.wav --data-format=LEI16@16000 "right [[slnc 700]] jump [[slnc 700]] 
 | `heystella/recognise.py` | Vosk, limited to the profile's phrases. Acts on a word as soon as it is sure, without waiting for a pause. |
 | `heystella/engine.py` | Tap, hold, release and sequence. Tracks which lines are down and never presses opposites together. |
 | `heystella/backends.py` | Print, emulator keys, and USB serial. Also the timing for sending a token. |
+| `heystella/dongle.py` | The bring-up check for a new dongle. |
 | `heystella/__main__.py` | The command line. |
 
 ## Tests
@@ -83,7 +90,7 @@ cd host
 python3 -m unittest discover -s tests
 ```
 
-24 tests. The serial tests use a pseudo-terminal and skip themselves if `pyserial` is missing.
+30 tests. Some need `pyserial` or a C++ compiler and skip themselves without one. The firmware tests build the dongle's logic and drive it from the host over a pseudo-terminal.
 
 ## Not done yet
 
