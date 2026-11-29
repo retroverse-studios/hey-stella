@@ -1,0 +1,9 @@
+{
+  "name": "hey-stella-play",
+  "private": true,
+  "description": "Build-time dependencies for the Spell Caster play page. Nothing here ships except the emulator bundle that build.sh makes.",
+  "devDependencies": {
+    "6502.ts": "1.1.4",
+    "esbuild": "0.25.10"
+  }
+}

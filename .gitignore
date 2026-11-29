@@ -18,3 +18,10 @@ sdkconfig.old
 
 # speech models are large downloads, never commit them
 models/
+
+# Made by landing/play/build.sh
+landing/play/emulator.js
+landing/play/symbols.js
+landing/play/runes.png
+landing/play/THIRD-PARTY.txt
+node_modules/

@@ -17,7 +17,7 @@ The software half works on a computer. Nothing has touched a real console yet.
 | Token test ROM | Builds for NTSC and PAL. Reads all 255 token values correctly in an emulator. |
 | Dongle firmware | Written. Compiles and passes its tests on a computer. Never run on a board. |
 | Dongle hardware | Parts list and a step-by-step build guide. Nobody has built one. |
-| Spell Caster game | Playable in an emulator, by voice token or joystick. Only a script has played it. |
+| Spell Caster game | Playable in an emulator and in a web page, by voice token or joystick. Not yet on a console. |
 
 ## How it works
 
@@ -53,7 +53,7 @@ A homebrew game can receive a number for each spoken word. This ROM shows the la
 
 ![Spell Caster: a shadow spell on its way](docs/images/spell-caster-duel.png)
 
-The demo game. An enemy wizard casts a spell and you say the counter before the timer runs out. Ember beats frost, frost beats ember, shield stops thunder and banish clears shadow. It also plays with a joystick. The manual is in [rom/spell-caster/](rom/spell-caster/).
+The demo game, and you can [play it in your browser](https://heystella.retroverse.studio/play/) by voice. An enemy wizard casts a spell and you say the counter before the timer runs out. Ember beats frost, frost beats ember, shield stops thunder and banish clears shadow. It also plays with a joystick. The manual is in [rom/spell-caster/](rom/spell-caster/).
 
 ## Where to go next
 

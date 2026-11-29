@@ -59,6 +59,20 @@ jobs:
           pip install platformio
           pio run -d firmware -e esp32s3 -e esp32s3-usb -e pico -e uno
 
+  play-page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dasm
+        run: sudo apt-get update && sudo apt-get install -y dasm
+      - name: Build the play page
+        run: KEEP_MODULES="$RUNNER_TEMP/play-modules" sh landing/play/build.sh
+      - name: Play the game through the page's code
+        run: NODE_PATH="$RUNNER_TEMP/play-modules" node landing/play/test/core.test.js
+
   rom:
     runs-on: ubuntu-latest
     steps:

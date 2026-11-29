@@ -45,7 +45,7 @@ Three places, in the order we build them.
 
 1. **A laptop or a Raspberry Pi, with Vosk.** Vosk takes a plain word list, runs offline, and needs no training. It is the fastest route to something working.
 2. **The ESP32-S3 itself, with Espressif's ESP-SR.** Its MultiNet model recognises up to about 200 command phrases offline. You give it phrases and it does not need training per word, which is what makes community word lists possible on a board this cheap.
-3. **A web page**, later. Recognition in the browser and Web Serial to the dongle would let people try profiles without installing anything.
+3. **A web page.** The first version exists: [Spell Caster in a browser](https://heystella.retroverse.studio/play/), with the browser doing the listening and the talking. Web Serial to a real dongle comes later.
 
 Things I ruled out, and why:
 
@@ -164,4 +164,5 @@ Exit test: plug in power and the joystick lead, say a word within five seconds o
 - [x] Phase 1 and 2 firmware: `J` and `T` commands. Tested on a computer, never run on a board.
 - [ ] Build the first dongle by following [build-guide.md](build-guide.md), and fix the guide.
 - [x] Write Spell Caster. It plays in an emulator and only a script has played it.
-- [ ] Play Spell Caster by voice and tune the timing for a real person.
+- [x] Put Spell Caster on the web with the browser's speech recognition and voice.
+- [ ] Play Spell Caster by voice and tune the timing for a real person. The web page is the quickest way.

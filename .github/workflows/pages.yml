@@ -3,7 +3,11 @@ name: Deploy landing page
 on:
   push:
     branches: [main]
-    paths: ["landing/**", ".github/workflows/pages.yml"]
+    paths:
+      - "landing/**"
+      - "rom/spell-caster/**"
+      - "docs/images/spell-caster-runes.png"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -23,9 +27,23 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dasm
+        run: sudo apt-get update && sudo apt-get install -y dasm
+      - name: Build the play page (game, symbols, emulator)
+        run: sh landing/play/build.sh
+      - name: Assemble the site without the build files
+        run: |
+          mkdir site
+          rsync -a --exclude 'play/src' --exclude 'play/test' --exclude 'play/build.sh' \
+            --exclude 'play/package.json' --exclude 'play/package-lock.json' --exclude 'play/README.md' landing/ site/
+          test -s site/play/emulator.js
+          test "$(stat -c %s site/play/spell-caster.bin)" = 4096
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: landing
+          path: site
       - id: deployment
         uses: actions/deploy-pages@v4

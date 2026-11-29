@@ -56,6 +56,14 @@ Code: https://github.com/espressif/esp-sr
 Examples: https://github.com/espressif/esp-skainet
 Read, command word page only. It says MultiNet runs offline on the ESP32-S3, supports up to 200 command phrases including custom ones, and lets you add, remove or change phrases while running. Phrases cannot contain digits or special characters, which is why the profile validator rejects them. MultiNet6 takes English phrases as plain words. MultiNet7 takes phonemes, which Espressif's tool generates. We have not run ESP-SR yet. Its accuracy next to Vosk is unknown.
 
+**6502.ts**, an Atari 2600 emulator in TypeScript, by Christian Speckner and contributors. MIT licence.
+https://github.com/6502ts/6502.ts
+Tested. Version 1.1.4 runs Spell Caster on the play page. `landing/play/build.sh` bundles the parts used, and the licences of everything bundled are published beside the page.
+
+**Web Speech API**, MDN.
+https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API
+Pointer. The play page uses its speech recognition for the player's words and its speech synthesis for the enemy's voice. Recognition could not be tested here, because it needs a person and a microphone.
+
 **Web Serial API**, MDN.
 https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API
 Pointer. For the later browser version that talks to the dongle with nothing installed.
@@ -144,4 +152,5 @@ These are not from any source. We found them by running things, and they are rec
 - A drawing routine that returns after its last line and leaves the next WSYNC to its caller can run past the end of the line. Spell Caster's word routine did, and drew the right half of the screen again on the left for one line. It now ends with a WSYNC of its own.
 - A playfield pixel is about seven TV lines wide. A 16-pixel rune over 50 lines came out twice as wide as tall. 10 pixels over 60 lines looks square.
 - Spell Caster's tokens for shield and banish press up and down together. Stella drops those unless started with `-joyallow4 1`.
+- `requestAnimationFrame` never fires in headless Chrome under a virtual time budget, so a page whose game loop depends on it looks frozen in a test. The play page uses a timer.
 - Vosk 0.3.45 on PyPI has no macOS build. 0.3.44 does. The package asks for 0.3.44 or newer so a Mac install works.

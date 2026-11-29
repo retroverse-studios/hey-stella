@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Play Spell Caster by voice: Hey Stella</title>
+  <meta name="description" content="An Atari 2600 wizard duel you play by speaking, running in your browser. Say the counter to the enemy's spell before the timer runs out.">
+  <meta property="og:title" content="Play Spell Caster by voice">
+  <meta property="og:description" content="An Atari 2600 wizard duel you play by speaking, running in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://heystella.retroverse.studio/play/">
+  <link rel="canonical" href="https://heystella.retroverse.studio/play/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="play.css">
+</head>
+<body>
+  <div class="stripe" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Main">
+    <div class="container nav-inner">
+      <a class="wordmark" href="../">Hey Stella</a>
+      <div class="nav-links">
+        <a href="#how">How to play</a>
+        <a href="#about">What this is</a>
+        <a href="https://github.com/retroverse-studios/hey-stella/tree/main/rom/spell-caster">The game's source</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container play">
+    <header class="play-head">
+      <p class="eyebrow">Spell Caster, in your browser</p>
+      <h1>Say the counter. Out loud.</h1>
+      <p class="sub">
+        This is the real Atari 2600 game running in an emulator. Your browser listens for the
+        spell words and sends them to the game the way a Hey Stella dongle would.
+      </p>
+    </header>
+
+    <div class="play-grid">
+      <div class="screen-wrap">
+        <canvas id="screen" width="160" height="228" tabindex="0" aria-label="The game screen. Click here to use the keyboard as a joystick."></canvas>
+        <p class="hint" id="hint" role="status" aria-live="polite">Press Start to load the game.</p>
+        <p class="heard" id="heard" aria-live="polite">&nbsp;</p>
+      </div>
+
+      <div class="panel">
+        <div class="row">
+          <button type="button" class="btn" id="start-btn">Start</button>
+          <button type="button" class="btn btn-ghost" id="mic-btn">Use my microphone</button>
+        </div>
+        <p class="mic-note" id="mic-note" hidden></p>
+
+        <p class="panel-label">Or click a word</p>
+        <div class="spells" id="spells"></div>
+
+        <div class="options">
+          <label><input type="checkbox" id="opt-speak" checked> The enemy says its spell out loud</label>
+          <label><input type="checkbox" id="opt-hints" checked> Show me what to say</label>
+          <label><input type="checkbox" id="opt-sound" checked> Game sound</label>
+        </div>
+
+        <div class="row">
+          <button type="button" class="btn btn-ghost" id="auto-btn" aria-pressed="false">Watch it play itself</button>
+          <button type="button" class="btn btn-ghost" id="reset-btn">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="how" class="play-section">
+      <h2>How to play</h2>
+      <div class="split">
+        <div>
+          <p>
+            The enemy wizard is at the top right and you are at the bottom left. The enemy casts a
+            spell and the bar in the middle shrinks. Say the counter before the bar is gone.
+          </p>
+          <table class="counters">
+            <thead><tr><th>The enemy casts</th><th>You say</th></tr></thead>
+            <tbody>
+              <tr><td>ember, a flame</td><td>frost</td></tr>
+              <tr><td>frost, a snowflake</td><td>ember</td></tr>
+              <tr><td>thunder, a storm cloud</td><td>shield</td></tr>
+              <tr><td>shadow, a skull</td><td>banish</td></tr>
+            </tbody>
+          </table>
+          <p>
+            <strong>Mirror</strong> turns back any spell, twice a duel. <strong>Heal</strong> gives
+            back one heart, once a duel. The wrong word costs you a quarter of the bar.
+          </p>
+          <p class="aside">
+            No microphone? Click the words. Or click the game, hold Space on the title screen, and
+            play with the arrow keys and Space as a joystick.
+          </p>
+        </div>
+        <figure class="shot">
+          <img src="runes.png" width="848" height="312" alt="The eight runes. Top row: a flame, a snowflake, a storm cloud, a skull. Bottom row: a shield, a sunburst, a hand mirror, a heart.">
+          <figcaption>Top: ember, frost, thunder, shadow. Bottom: shield, banish, mirror, heal.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="about" class="play-section">
+      <h2>What this is, and is not</h2>
+      <div class="split">
+        <div>
+          <p>
+            The game on this page is the same 4K program that runs on a real console. Nothing in it
+            was changed for the web. When you say "frost", the page presses the joystick lines in
+            the pattern that means token $11, with the timing the dongle firmware uses, and the
+            game reads it as it would from the port.
+          </p>
+          <p>
+            Two things stand in for hardware. Your browser's speech recognition does the listening
+            that the dongle will do. Your browser's voice does the talking that an AtariVox would
+            do in the second joystick port.
+          </p>
+        </div>
+        <div>
+          <p>
+            <strong>Your voice.</strong> The recognising is done by your browser, not by this page.
+            Most browsers send the sound to their maker's servers to do it. This page keeps nothing
+            and sends nothing. The real dongle recognises words on the device with no network.
+          </p>
+          <p>
+            <strong>Browsers.</strong> Chrome, Edge and Safari can listen. Firefox cannot, so there
+            you click or use the keyboard. Wear headphones if the enemy's voice sets off your microphone.
+          </p>
+          <p class="aside">
+            The emulator is <a href="https://github.com/6502ts/6502.ts">6502.ts</a> by Christian
+            Speckner and contributors, MIT licence. <a href="THIRD-PARTY.txt">Licences</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>
+        Spell Caster and Hey Stella are MIT licensed and made by <a href="https://retroverse.studio">Retroverse Studios</a>.
+        <a href="../">About Hey Stella</a>.
+      </p>
+      <p class="small">
+        Atari and Atari 2600 are trademarks of their owner. This is a hobby project with no connection to them.
+      </p>
+    </div>
+  </footer>
+
+  <script src="emulator.js"></script>
+  <script src="symbols.js"></script>
+  <script src="core.js"></script>
+  <script src="play.js"></script>
+</body>
+</html>

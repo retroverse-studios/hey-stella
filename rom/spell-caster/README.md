@@ -6,6 +6,12 @@ A wizard duel for the Atari 2600 that you play by speaking. It is the demo game 
 
 **It has only been played by a script so far.** The game runs in an emulator on NTSC and PAL, and an automated player has won and lost duels by voice token and by joystick. No person has played it, and it has not run on a real console.
 
+## Play it in a browser
+
+https://heystella.retroverse.studio/play/
+
+The page runs this ROM in an emulator. Your browser's speech recognition hears the words and the page sends them to the game as voice tokens, on the joystick lines, with the dongle's timing. The browser's own voice calls out the enemy's spell, which is the job an AtariVox would do. The code is in [../../landing/play/](../../landing/play/).
+
 ## How to play
 
 The enemy wizard is at the top right. You are at the bottom left. The enemy raises its arms, a spell appears, and the bar across the middle starts to shrink. Say the counter before the bar is gone and the spell bounces back and costs the enemy a heart. If the bar runs out, you lose a heart.
