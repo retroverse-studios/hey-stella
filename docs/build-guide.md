@@ -31,6 +31,8 @@ pipx install "heystella[all]"
 heystella --check-dongle /dev/tty.usbserial-0001
 ```
 
+The check needs heystella 0.1.1 or newer. `heystella --version` tells you what you have. Until 0.1.1 is on PyPI, install from the repo: `pipx install "heystella[all] @ git+https://github.com/retroverse-studios/hey-stella"`.
+
 The device name differs between machines. On a Mac look at `ls /dev/tty.usb*`. On Linux it is usually `/dev/ttyUSB0` or `/dev/ttyACM0`. On Windows it is a COM port such as `COM3`.
 
 You should see `Dongle says: heystella 0.1.0`, then five lines of "pressing". Nothing is wired yet, so nothing else happens. If there is no answer, fix that before going on.

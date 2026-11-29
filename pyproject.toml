@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "heystella"
-version = "0.1.0"
+version = "0.1.1"
 description = "Voice control for the Atari 2600. Say a word and the console sees a joystick move."
 readme = "host/PYPI.md"
 requires-python = ">=3.11"
