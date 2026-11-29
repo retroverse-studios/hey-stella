@@ -33,16 +33,31 @@
       <p class="eyebrow">Spell Caster, in your browser</p>
       <h1>Say the counter. Out loud.</h1>
       <p class="sub">
-        This is the real Atari 2600 game running in an emulator. Your browser listens for the
-        spell words and sends them to the game the way a Hey Stella dongle would.
+        This is the real Atari 2600 game, and this is what playing it with a Hey Stella dongle
+        is like. You say a spell. The dongle turns the word into a number and sends it down
+        five wires into the joystick port. Watch the wires under the game as you speak.
       </p>
     </header>
 
     <div class="play-grid">
       <div class="screen-wrap">
-        <canvas id="screen" width="160" height="228" tabindex="0" aria-label="The game screen. Click here to use the keyboard as a joystick."></canvas>
+        <canvas id="screen" width="160" height="228" aria-label="The game screen"></canvas>
         <p class="hint" id="hint" role="status" aria-live="polite">Press Start to load the game.</p>
         <p class="heard" id="heard" aria-live="polite">&nbsp;</p>
+
+        <div class="dongle">
+          <p class="panel-label">The dongle</p>
+          <div class="chain">
+            <div class="link"><span class="link-name">heard</span><span class="link-value" id="chain-word">&nbsp;</span></div>
+            <div class="link"><span class="link-name">token</span><span class="link-value" id="chain-token">&nbsp;</span></div>
+            <div class="link"><span class="link-name">sent as</span><span class="link-value" id="chain-bits">&nbsp;</span></div>
+          </div>
+          <canvas id="scope" width="720" height="170" role="img" aria-label="The five wires from the dongle to the console over the last few seconds"></canvas>
+          <p class="dongle-note">
+            Five wires go into the joystick port. Four carry the number, half of it at a time.
+            The fifth says "read it now". Each word is two quick bursts.
+          </p>
+        </div>
       </div>
 
       <div class="panel">
@@ -90,8 +105,7 @@
             back one heart, once a duel. The wrong word costs you a quarter of the bar.
           </p>
           <p class="aside">
-            No microphone? Click the words. Or click the game, hold Space on the title screen, and
-            play with the arrow keys and Space as a joystick.
+            No microphone? Click the words. They go down the same five wires.
           </p>
         </div>
         <figure class="shot">
@@ -112,6 +126,10 @@
             game reads it as it would from the port.
           </p>
           <p>
+            The wires under the game are the dongle's real output, drawn as it happens. The game
+            is never told what you said. It only sees those wires, the same as on a console.
+          </p>
+          <p>
             Two things stand in for hardware. Your browser's speech recognition does the listening
             that the dongle will do. Your browser's voice does the talking that an AtariVox would
             do in the second joystick port.
@@ -125,7 +143,7 @@
           </p>
           <p>
             <strong>Browsers.</strong> Chrome, Edge and Safari can listen. Firefox cannot, so there
-            you click or use the keyboard. Wear headphones if the enemy's voice sets off your microphone.
+            you click the words. Wear headphones if the enemy's voice sets off your microphone.
           </p>
           <p class="aside">
             The emulator is <a href="https://github.com/6502ts/6502.ts">6502.ts</a> by Christian

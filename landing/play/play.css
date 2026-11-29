@@ -11,10 +11,20 @@
   background: #000; border: 1px solid var(--line); border-radius: 8px;
   image-rendering: pixelated; image-rendering: crisp-edges;
 }
-#screen:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
 .hint { margin: 14px 0 4px; font-family: var(--mono); font-size: 17px; color: var(--yellow); min-height: 1.6em; }
 .hint b { color: #fff; }
 .heard { margin: 0; font-family: var(--mono); font-size: 14px; color: var(--muted); min-height: 1.6em; }
+
+.dongle { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 12px; }
+.dongle .panel-label { margin: 0 0 10px; }
+.chain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.link { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; min-width: 0; position: relative; }
+.link + .link::before { content: ""; position: absolute; left: -9px; top: 50%; width: 8px; border-top: 2px solid var(--line); }
+.link-name { display: block; font-size: 12px; color: var(--muted); }
+.link-value { display: block; font-family: var(--mono); font-size: 17px; color: var(--yellow); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 1.5em; }
+.link.fresh { border-color: var(--yellow); }
+#scope { display: block; width: 100%; height: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+.dongle-note { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
 
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; }

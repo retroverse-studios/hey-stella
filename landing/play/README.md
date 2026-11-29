@@ -2,7 +2,7 @@
 
 Spell Caster in a web browser, at https://heystella.retroverse.studio/play/
 
-The real ROM runs in the [6502.ts](https://github.com/6502ts/6502.ts) emulator. The browser's speech recognition hears the words, and the page sends each one to the game as a voice token on the emulated joystick lines, with the same timing as the dongle firmware. The browser's speech synthesis calls out the enemy's spell.
+The real ROM runs in the [6502.ts](https://github.com/6502ts/6502.ts) emulator. The browser's speech recognition hears the words, and the page sends each one to the game as a voice token on the emulated joystick lines, with the same timing as the dongle firmware. The browser's speech synthesis calls out the enemy's spell. A strip under the game draws the five joystick lines as they change, so a visitor can see the dongle's output for each word.
 
 ## Files
 
@@ -10,7 +10,7 @@ The real ROM runs in the [6502.ts](https://github.com/6502ts/6502.ts) emulator. 
 | --- | --- |
 | `index.html`, `play.css` | The page |
 | `core.js` | The game machine: emulator, token sender, word matching. No browser in it, so it can be tested in Node. |
-| `play.js` | The screen, microphone, voice and buttons |
+| `play.js` | The screen, the wire display, microphone, voice and buttons |
 | `build.sh` | Builds the three files below |
 | `src/emulator-entry.js` | Which parts of 6502.ts to bundle |
 | `test/core.test.js` | Plays the ROM through `core.js` |

@@ -18,6 +18,10 @@
   var optHints = document.getElementById('opt-hints');
   var optSound = document.getElementById('opt-sound');
   var spellBox = document.getElementById('spells');
+  var scope = document.getElementById('scope');
+  var chainWord = document.getElementById('chain-word');
+  var chainToken = document.getElementById('chain-token');
+  var chainBits = document.getElementById('chain-bits');
 
   var machine = null;
   var booting = null;
@@ -94,16 +98,92 @@
     var stepped = false;
     while (owed >= core.FRAME_MS) {
       machine.stepFrame();
+      wires.push(machine.lines);
+      if (wires.length > WIRE_HISTORY) wires.shift();
       owed -= core.FRAME_MS;
       stepped = true;
     }
-    if (stepped) draw();
+    if (stepped) {
+      draw();
+      drawWires();
+    }
   }
 
   function draw() {
     var pixels = machine.pixels;
     for (var i = 0; i < pixels.length; i++) image32[i] = pixels[i] | 0xff000000;
     context.putImageData(image, 0, 0);
+  }
+
+  // ---- the dongle's five wires, drawn like a logic analyser ----
+
+  // On a console these are the joystick port's pins. In a token they are not
+  // directions: four carry half the number each time and the fifth is the
+  // signal to read it.
+  var WIRES = [
+    { bit: core.UP, name: 'pin 1', job: 'bit 0' },
+    { bit: core.DOWN, name: 'pin 2', job: 'bit 1' },
+    { bit: core.LEFT, name: 'pin 3', job: 'bit 2' },
+    { bit: core.RIGHT, name: 'pin 4', job: 'bit 3' },
+    { bit: core.FIRE, name: 'pin 6', job: 'read now' }
+  ];
+  var WIRE_HISTORY = 100; // a little under two seconds
+  var wires = [];
+  var scopeContext = scope.getContext('2d');
+  var styles = getComputedStyle(document.documentElement);
+  var COLOUR = {
+    data: styles.getPropertyValue('--yellow').trim() || '#fcfc54',
+    strobe: styles.getPropertyValue('--red').trim() || '#e0584a',
+    idle: styles.getPropertyValue('--line').trim() || '#2b2b36',
+    text: styles.getPropertyValue('--muted').trim() || '#a3a2ac'
+  };
+
+  function drawWires() {
+    var width = scope.width;
+    var height = scope.height;
+    var left = 150;
+    var rowHeight = height / WIRES.length;
+    var step = (width - left - 8) / WIRE_HISTORY;
+    scopeContext.clearRect(0, 0, width, height);
+    scopeContext.font = '15px ui-monospace, Menlo, Consolas, monospace';
+    scopeContext.textBaseline = 'middle';
+    WIRES.forEach(function (wire, row) {
+      var low = (row + 1) * rowHeight - 8;
+      var high = row * rowHeight + 8;
+      var colour = wire.bit === core.FIRE ? COLOUR.strobe : COLOUR.data;
+      var active = wires.length && (wires[wires.length - 1] & wire.bit);
+      scopeContext.fillStyle = active ? colour : COLOUR.text;
+      scopeContext.fillText(wire.name, 8, (low + high) / 2);
+      scopeContext.fillText(wire.job, 66, (low + high) / 2);
+      // the resting line
+      scopeContext.strokeStyle = COLOUR.idle;
+      scopeContext.lineWidth = 2;
+      scopeContext.beginPath();
+      scopeContext.moveTo(left, low);
+      scopeContext.lineTo(width - 8, low);
+      scopeContext.stroke();
+      // the pulses, newest at the right
+      scopeContext.fillStyle = colour;
+      var offset = WIRE_HISTORY - wires.length;
+      for (var i = 0; i < wires.length; i++) {
+        if (wires[i] & wire.bit) {
+          scopeContext.fillRect(left + (offset + i) * step, high, Math.ceil(step), low - high + 1);
+        }
+      }
+    });
+  }
+
+  function showChain(word) {
+    var token = core.TOKENS[word];
+    var bits = token.toString(2).padStart(8, '0');
+    chainWord.textContent = word;
+    chainToken.textContent = '$' + token.toString(16).toUpperCase().padStart(2, '0');
+    chainBits.textContent = bits.slice(0, 4) + ' ' + bits.slice(4);
+    [chainWord, chainToken, chainBits].forEach(function (value) {
+      var link = value.parentNode;
+      link.classList.add('fresh');
+      setTimeout(function () { link.classList.remove('fresh'); }, 500);
+    });
   }
 
   // ---- words going in ----
@@ -113,6 +193,7 @@
     boot().then(function () {
       if (machine.say(word)) {
         flash(word);
+        showChain(word);
         heardLine.textContent = (how || 'Heard') + ': ' + word;
       }
     });
@@ -312,30 +393,9 @@
     micNote.hidden = false;
   }
 
-  // ---- the keyboard as a joystick, while the game has focus ----
-
-  var KEYS = { ArrowUp: core.UP, ArrowDown: core.DOWN, ArrowLeft: core.LEFT, ArrowRight: core.RIGHT, ' ': core.FIRE };
-  var keysDown = 0;
-
-  canvas.addEventListener('keydown', function (event) {
-    var bit = KEYS[event.key];
-    if (!bit) return;
-    event.preventDefault();
-    keysDown |= bit;
-    boot().then(function () { machine.setKeys(keysDown); });
-  });
-  canvas.addEventListener('keyup', function (event) {
-    var bit = KEYS[event.key];
-    if (!bit) return;
-    event.preventDefault();
-    keysDown &= ~bit;
-    if (machine) machine.setKeys(keysDown);
-  });
-  canvas.addEventListener('blur', function () {
-    keysDown = 0;
-    if (machine) machine.setKeys(0);
-  });
   canvas.addEventListener('click', function () { boot(); });
+
+  drawWires();
 
   // ?auto starts the game playing itself straight away. Used to check the page.
   if (params.has('auto')) {
