@@ -42,7 +42,7 @@ jobs:
           test -s site/play/emulator.js
           test "$(stat -c %s site/play/spell-caster.bin)" = 4096
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: site
       - id: deployment
