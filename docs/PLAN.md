@@ -104,14 +104,18 @@ Exit test: 100 spoken words, 100 correct bytes on screen.
 
 ### Phase 3: Spell Caster
 
-A small original game that needs voice to make sense. A wizard duel. The enemy starts a spell, and you have to say the counter before its timer runs out. See [../rom/README.md](../rom/README.md) for the sketch.
+A small original game that needs voice to make sense. A wizard duel. The enemy starts a spell, and you have to say the counter before its timer runs out.
 
-Constraints that shape the design:
+**Status: written, and played only by a script.** The game is in [../rom/spell-caster/](../rom/spell-caster/) with its manual. It runs on NTSC and PAL in an emulator. An automated player has won and lost duels by voice token and by joystick, with every frame the right length.
 
-- 16 to 32 words, picked to sound different from each other.
-- Spell names must be real English words. Vosk and MultiNet work from a pronunciation dictionary, and they cannot hear "Zarathuk".
-- Turn-based or slow, sized to the latency measured in phases 0 and 1.
-- A joystick fallback that picks words from a menu, so it plays in an emulator and for people without a dongle.
+How the design constraints turned out:
+
+- 11 words. Eight spells plus start, yes and no. All eight spell words were heard correctly in the recogniser tests.
+- Spell names are real English words. Vosk and MultiNet work from a pronunciation dictionary, and they cannot hear "Zarathuk".
+- The first spell gives you 3.7 seconds and the hardest gives 1.6. Those are guesses until a person plays it. A wrong word costs time and not a heart, so one misheard word does not lose the round.
+- With a joystick, left and right choose a spell and fire casts it. The game works out which you have from how you start it.
+
+Exit test: someone plays three duels by voice, on a console or in Stella, and says whether the timing is fair.
 
 ### Phase 4: standalone dongle
 
@@ -159,4 +163,5 @@ Exit test: plug in power and the joystick lead, say a word within five seconds o
 - [ ] Play a game by voice in Stella with a real microphone. This is the phase 0 exit test.
 - [x] Phase 1 and 2 firmware: `J` and `T` commands. Tested on a computer, never run on a board.
 - [ ] Build the first dongle by following [build-guide.md](build-guide.md), and fix the guide.
-- [ ] Settle the Spell Caster design now that the token path works.
+- [x] Write Spell Caster. It plays in an emulator and only a script has played it.
+- [ ] Play Spell Caster by voice and tune the timing for a real person.

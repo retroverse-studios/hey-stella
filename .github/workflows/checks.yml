@@ -72,3 +72,15 @@ jobs:
           dasm token-test.asm -f3 -DPAL=1 -otoken-test-pal.bin
           test "$(stat -c %s token-test.bin)" = 4096
           test "$(stat -c %s token-test-pal.bin)" = 4096
+      - name: Spell Caster's pictures match gfx.py
+        working-directory: rom/spell-caster
+        run: |
+          python3 gfx.py
+          git diff --exit-code gfx.asm
+      - name: Build Spell Caster
+        working-directory: rom/spell-caster
+        run: |
+          dasm spell-caster.asm -f3 -ospell-caster.bin
+          dasm spell-caster.asm -f3 -DPAL=1 -ospell-caster-pal.bin
+          test "$(stat -c %s spell-caster.bin)" = 4096
+          test "$(stat -c %s spell-caster-pal.bin)" = 4096

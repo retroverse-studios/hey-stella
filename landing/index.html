@@ -112,6 +112,7 @@
           <tr><th scope="row">Host program</th><td class="yes">Works</td><td>Hears recorded speech and typed phrases and turns them into joystick actions. Not yet tried with a live microphone.</td></tr>
           <tr><th scope="row">Recognition</th><td class="yes">Tested</td><td>58 of 60 phrases right across US, British and Australian synthetic voices. The two misses were one word, now removed.</td></tr>
           <tr><th scope="row">Token test ROM</th><td class="yes">Works</td><td>Reads all 255 token values correctly in an emulator, on NTSC and PAL.</td></tr>
+          <tr><th scope="row">Spell Caster</th><td class="part">Playable</td><td>The demo game runs in an emulator, by voice token or joystick. Only a script has played it.</td></tr>
           <tr><th scope="row">Game profiles</th><td class="part">Drafts</td><td>Five starter profiles. None played by a person yet.</td></tr>
           <tr><th scope="row">Dongle</th><td class="no">Not built</td><td>Firmware and a build guide are written and tested on a computer. Nobody has built one.</td></tr>
           <tr><th scope="row">Real console</th><td class="no">Untested</td><td>Nothing has been plugged into a 2600.</td></tr>
@@ -189,14 +190,17 @@ fire  = { tap = ["fire"], aliases = ["shoot"] }</code></pre>
           that shows the last token and a running count.
         </p>
         <p>
-          Spell Caster, a wizard duel you play by speaking, is the planned demo. With an AtariVox
-          in the other port the console talks back.
+          Spell Caster is the demo. An enemy wizard casts a spell and you say the counter before
+          the timer runs out. It also plays with a joystick, so you can try it in an emulator today.
         </p>
-        <p><a class="btn" href="https://github.com/retroverse-studios/hey-stella/blob/main/docs/token-spec.md">Token spec</a></p>
+        <p class="cta-row">
+          <a class="btn" href="https://github.com/retroverse-studios/hey-stella/tree/main/rom/spell-caster">Spell Caster</a>
+          <a class="btn btn-ghost" href="https://github.com/retroverse-studios/hey-stella/blob/main/docs/token-spec.md">Token spec</a>
+        </p>
       </div>
       <figure class="shot">
-        <img src="token-test.png" width="640" height="424" alt="The test ROM on screen: the token 12 in yellow and the count 01 in blue">
-        <figcaption>The test ROM after receiving token $12.</figcaption>
+        <img src="spell-caster.png" width="640" height="424" alt="Spell Caster: a purple skull rune between two wizards, with a green timer bar under it">
+        <figcaption>Spell Caster. The enemy has cast shadow. Say "banish".</figcaption>
       </figure>
     </div>
   </section>

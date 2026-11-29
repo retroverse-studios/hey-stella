@@ -2,7 +2,7 @@
 
 Say "left" and the Atari 2600 sees a joystick pushed left.
 
-Hey Stella is an open, build-it-yourself voice controller for the 2600. It plugs into the joystick port and works with the games you already own. Homebrew authors can go further and read whole spoken words, which is what the Spell Caster demo game will do.
+Hey Stella is an open, build-it-yourself voice controller for the 2600. It plugs into the joystick port and works with the games you already own. Homebrew authors can go further and read whole spoken words, which is what the Spell Caster demo game does.
 
 Stella was Atari's codename for the 2600.
 
@@ -17,7 +17,7 @@ The software half works on a computer. Nothing has touched a real console yet.
 | Token test ROM | Builds for NTSC and PAL. Reads all 255 token values correctly in an emulator. |
 | Dongle firmware | Written. Compiles and passes its tests on a computer. Never run on a board. |
 | Dongle hardware | Parts list and a step-by-step build guide. Nobody has built one. |
-| Spell Caster game | A sketch |
+| Spell Caster game | Playable in an emulator, by voice token or joystick. Only a script has played it. |
 
 ## How it works
 
@@ -48,6 +48,12 @@ There is also a [landing page](https://heystella.retroverse.studio) with a demo 
 ![The test ROM showing token 12 and a count of 01](docs/images/token-test.png)
 
 A homebrew game can receive a number for each spoken word. This ROM shows the last number received in yellow and how many have arrived in blue. Source and build steps are in [rom/token-test/](rom/token-test/).
+
+## Spell Caster
+
+![Spell Caster: a shadow spell on its way](docs/images/spell-caster-duel.png)
+
+The demo game. An enemy wizard casts a spell and you say the counter before the timer runs out. Ember beats frost, frost beats ember, shield stops thunder and banish clears shadow. It also plays with a joystick. The manual is in [rom/spell-caster/](rom/spell-caster/).
 
 ## Where to go next
 

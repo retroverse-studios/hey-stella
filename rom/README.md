@@ -30,11 +30,8 @@ The `ReadToken` routine in the source is the part to copy into your own game.
 
 ## Spell Caster
 
-Not started. This is a sketch and will change.
+In [spell-caster/](spell-caster/). An original wizard duel that you play by speaking. The enemy casts a spell, a timer runs down, and you say the counter before it runs out.
 
-An original game that needs voice to make sense. You are a wizard in a duel. The enemy begins a spell and a timer starts. Each enemy spell has one counter, and you have to say it before the timer ends. Counter in time and the spell bounces back. Get it wrong or stay silent and you take the hit. Rounds get faster.
+![Spell Caster's title screen](../docs/images/spell-caster-title.png)
 
-- About eight spell words to start. They must be real English words that sound different from each other. Ember, frost, thunder, shield, mirror, shadow, heal and banish were all heard correctly in the first recogniser tests.
-- With an AtariVox in the right port, the enemy speaks its spell and you answer out loud.
-- Without a dongle, the joystick picks a word from a menu, so the game still plays in an emulator.
-- The word list lives in `profiles/spell-caster.toml`.
+It runs in an emulator on NTSC and PAL and an automated player has won and lost by voice token and by joystick. No person has played it yet. How to play, how to build and what has been checked are in [spell-caster/README.md](spell-caster/README.md).

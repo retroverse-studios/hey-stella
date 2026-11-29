@@ -1,5 +1,6 @@
 # Data-mode example. The game receives the token, not a joystick movement.
-# The word list is a placeholder until the game design settles in phase 3.
+# The game is in rom/spell-caster. Its tokens are fixed in the ROM, so do not
+# renumber these.
 
 [game]
 title = "Spell Caster"
@@ -10,7 +11,7 @@ author = "michael-borck"
 mode = "data"
 port = "left"
 tested_on = []
-notes = "Homebrew demo for this project. Spell names are real English words so the recognisers can hear them."
+notes = "The demo game for this project. Say start on the title screen. In Stella, run it with -joyallow4 1 or shield and banish will not get through."
 
 [words]
 start = { token = 0x09 }

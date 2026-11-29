@@ -140,4 +140,8 @@ These are not from any source. We found them by running things, and they are rec
 - A US-English Vosk model heard "halt" in British and Australian synthetic voices as "hold fire". The alias was removed from the generic profile.
 - Vosk acts on a word slightly before it ends when the grammar is small. On clean synthetic speech the host acted between 0.2 seconds before and 0.4 seconds after the end of each word.
 - `tcdrain` on a serial port blocks until the other end reads. The host no longer waits for it.
+- In Spell Caster the overscan timer needed 35, not the 36 the test ROM uses, because the timer is set later in the line. The gap between right and one line too many was 4 cycles.
+- A drawing routine that returns after its last line and leaves the next WSYNC to its caller can run past the end of the line. Spell Caster's word routine did, and drew the right half of the screen again on the left for one line. It now ends with a WSYNC of its own.
+- A playfield pixel is about seven TV lines wide. A 16-pixel rune over 50 lines came out twice as wide as tall. 10 pixels over 60 lines looks square.
+- Spell Caster's tokens for shield and banish press up and down together. Stella drops those unless started with `-joyallow4 1`.
 - Vosk 0.3.45 on PyPI has no macOS build. 0.3.44 does. The package asks for 0.3.44 or newer so a Mac install works.
