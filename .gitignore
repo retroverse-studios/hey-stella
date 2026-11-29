@@ -1,0 +1,19 @@
+._*
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+dist/
+
+# dasm output
+*.bin
+*.lst
+*.sym
+
+# PlatformIO / ESP-IDF
+.pio/
+build/
+sdkconfig.old
+
+# speech models are large downloads, never commit them
+models/
