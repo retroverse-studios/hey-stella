@@ -1,0 +1,26 @@
+[project]
+name = "heystella"
+version = "0.1.0"
+description = "Voice control for the Atari 2600: listens for words and drives the joystick port."
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+
+[project.optional-dependencies]
+# Speech recognition and a microphone.
+voice = ["vosk>=0.3.45", "sounddevice>=0.4"]
+# Press keys in the Stella emulator.
+keys = ["pynput>=1.7"]
+# Talk to the dongle over USB.
+serial = ["pyserial>=3.5"]
+all = ["heystella[voice,keys,serial]"]
+
+[project.scripts]
+heystella = "heystella.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["heystella"]

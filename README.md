@@ -1,10 +1,23 @@
-# Speech to Atari 2600
+# Hey Stella
 
 Say "left" and the Atari 2600 sees a joystick pushed left.
 
-This is an open, build-it-yourself voice controller for the 2600. It plugs into the joystick port and works with the games you already own. Homebrew authors can go further and read whole spoken words, which is what the Spell Caster demo game does.
+Hey Stella is an open, build-it-yourself voice controller for the 2600. It plugs into the joystick port and works with the games you already own. Homebrew authors can go further and read whole spoken words, which is what the Spell Caster demo game will do.
 
-**Status: planning.** Nothing here runs on a console yet. The plan, the wiring and the file formats are written down so people can pick holes in them.
+Stella was Atari's codename for the 2600.
+
+## Status
+
+The software half works on a computer. Nothing has touched a real console yet.
+
+| Part | State |
+| --- | --- |
+| Host program that hears words and turns them into joystick actions | Works with typed input and with recorded speech. Not yet tried with a live microphone. |
+| Game profiles | 5 starter profiles. None played by a person yet. |
+| Token test ROM | Builds for NTSC and PAL. Reads all 255 token values correctly in an emulator. |
+| Dongle firmware | Not started |
+| Dongle hardware | Designed on paper. Not built. |
+| Spell Caster game | A sketch |
 
 ## How it works
 
@@ -17,7 +30,24 @@ A game profile is a short text file that says what each spoken word does in one 
 
 The dongle is an ESP32-S3 board that costs about US$7, five transistors and a cut-up joystick extension cable. There is no custom circuit board. A Raspberry Pi works too.
 
-## Where to start
+## Try it now
+
+You need Python 3.11 or newer. Nothing else for this first step.
+
+```
+cd host
+python3 -m heystella pitfall --input text
+```
+
+Type `right`, `jump`, `stop` and watch what the joystick would do. To use your voice, see [host/README.md](host/README.md).
+
+## The token test ROM
+
+![The test ROM showing token 12 and a count of 01](docs/images/token-test.png)
+
+A homebrew game can receive a number for each spoken word. This ROM shows the last number received in yellow and how many have arrived in blue. Source and build steps are in [rom/token-test/](rom/token-test/).
+
+## Where to go next
 
 | You want to | Read |
 | --- | --- |
@@ -25,25 +55,15 @@ The dongle is an ESP32-S3 board that costs about US$7, five transistors and a cu
 | Build the dongle | [docs/hardware.md](docs/hardware.md) |
 | Add voice words for a game | [profiles/README.md](profiles/README.md) |
 | Add voice input to your homebrew | [docs/token-spec.md](docs/token-spec.md) |
+| Check where a fact came from | [docs/REFERENCES.md](docs/REFERENCES.md) |
 | Help out | [CONTRIBUTING.md](CONTRIBUTING.md) |
-
-## What is in the repo
-
-| Folder | Contents | State |
-| --- | --- | --- |
-| `docs/` | Plan, hardware notes, token spec | Draft |
-| `profiles/` | One TOML file per game | 5 starter profiles, untested |
-| `tools/` | Profile validator | Works |
-| `host/` | Python program that listens and drives the dongle or an emulator | Not started |
-| `firmware/` | ESP32-S3 firmware | Not started |
-| `rom/` | Test ROM and the Spell Caster game | Not started |
 
 ## Works alongside AtariVox
 
-AtariVox makes the 2600 talk. This project makes it listen. They use different ports and do not overlap, so a game can use both.
+AtariVox makes the 2600 talk. Hey Stella makes it listen. They use different ports and do not overlap, so a game can use both.
 
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
 
-Atari and Atari 2600 are trademarks of their owner. This is a hobby project with no connection to them.
+Atari and Atari 2600 are trademarks of their owner. Stella is also the name of an excellent emulator, which this project uses and is not part of. This is a hobby project with no connection to either.

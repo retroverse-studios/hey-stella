@@ -1,6 +1,6 @@
 # Voice token spec
 
-Draft 0. Expect changes until phase 2 passes its exit test.
+Draft 1. The data-mode timing below passes in an emulator on NTSC and PAL. It has not met a real console or a real dongle yet, so expect changes.
 
 A voice token is one byte that stands for one recognised word or phrase. This file covers the token numbers, how a token travels over the joystick port, and how a computer talks to the dongle.
 
@@ -53,14 +53,20 @@ A pressed line is a 1. This matches what the game gets after it reads `SWCHA` an
 
 The dongle does not know where the console is in its frame, so each step lasts longer than two frames. Times below cover both NTSC and PAL.
 
-1. Idle. All lines released for at least 100 ms.
-2. Set the high nibble on the direction lines.
-3. 5 ms later, press fire. Hold for 50 ms.
-4. Release fire, then release the directions. Wait 50 ms.
-5. Set the low nibble. 5 ms later, press fire. Hold for 50 ms.
-6. Release everything.
+Before a token, all lines are released for at least 100 ms.
 
-One token takes about 160 ms. The firmware does this timing. A computer sending steps over USB would add jitter.
+| Time | What the dongle does |
+| --- | --- |
+| 0 ms | Sets the high nibble on the direction lines |
+| 5 ms | Presses fire |
+| 55 ms | Releases fire |
+| 60 ms | Releases the directions |
+| 110 ms | Sets the low nibble |
+| 115 ms | Presses fire |
+| 165 ms | Releases fire |
+| 170 ms | Releases the directions |
+
+One token takes 170 ms. The firmware does this timing. A computer sending steps over USB would add jitter. The host has the same table in `token_timeline()` in `host/heystella/backends.py`, for driving an emulator.
 
 ### Reading it on the console
 
@@ -68,21 +74,27 @@ Once per frame, during vertical blank:
 
 1. Read `INPT4`. If fire is not pressed, note that and stop.
 2. If fire is pressed and was not pressed last frame, read `SWCHA`, invert it, and keep the top four bits.
-3. If this is the first nibble since idle, store it as the high half and start a timer of about 10 frames.
+3. If this is the first nibble since idle, store it as the high half and start a timer of 12 frames.
 4. If it is the second, combine the halves. That is the token.
 5. If the timer runs out before the second nibble, throw the first away.
 
 Leave bit 6 of `VBLANK` clear so the fire input is not latched. With the latch on, `INPT4` stays low after the first press and the second nibble is lost.
 
+A working routine is `ReadToken` in [../rom/token-test/token-test.asm](../rom/token-test/token-test.asm). It is 81 bytes and uses six bytes of RAM.
+
 ### Testing without a dongle
 
-The protocol is ordinary joystick states, so a keyboard can type a token into Stella. Hold the directions for a nibble, tap fire, repeat. Nibbles that need left and right together only work if Stella's option to allow all four joystick directions is on.
+The protocol is ordinary joystick states, so a keyboard can type a token into Stella. Hold the directions for a nibble, tap fire, repeat. Nobody can type that inside 12 frames, so the test ROM turns the timeout off when the left difficulty switch is at A. Nibbles that need left and right together only work if Stella's option to allow all four joystick directions is on.
+
+### What has been checked
+
+The host's timing was played into the test ROM in a headless emulator. All 255 token values arrived correctly on both the NTSC and PAL builds. A set of 12 awkward values was also sent at seven different offsets against the start of the frame, and all arrived. This says the protocol is sound. It says nothing yet about a real console, contact bounce, or cable length.
 
 ### Open questions
 
 - **Telling a dongle from a joystick.** A real joystick cannot press left and right together. The dongle could send that state at power-on as a greeting, and a game could switch to voice input when it sees it.
 - **Error checking.** There is none. If phase 2 shows wrong bytes, add a third nibble as a checksum.
-- **Speed.** 160 ms per token suits Spell Caster. A faster game would need shorter holds, tested on real hardware.
+- **Speed.** 170 ms per token suits Spell Caster. A faster game would need shorter holds, tested on real hardware.
 
 ## Computer to dongle
 

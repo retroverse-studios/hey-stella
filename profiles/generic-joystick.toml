@@ -19,7 +19,7 @@ left = { hold = ["left"] }
 right = { hold = ["right"] }
 up = { hold = ["up"] }
 down = { hold = ["down"] }
-stop = { release = "all", aliases = ["halt"] }
+stop = { release = "all" }
 fire = { tap = ["fire"], aliases = ["shoot"] }
 "hold fire" = { hold = ["fire"] }
 "tap left" = { tap = ["left"] }

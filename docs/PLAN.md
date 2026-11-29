@@ -1,6 +1,8 @@
-# Speech-to-Atari 2600: project plan
+# Hey Stella: project plan
 
-Revised 2026-11-29. The first draft is in git history at commit `292830b`.
+Revised 2026-11-29. The first draft is in git history at commit `292830b`. Sources are in [REFERENCES.md](REFERENCES.md).
+
+The project was first called Speech-to-Atari 2600. Stella was Atari's codename for the 2600.
 
 The goal is a cheap, open, build-it-yourself voice input for the Atari 2600. Say "left" and the console sees a joystick pushed left. It has to work with the games people already own, and it has to give homebrew authors a way to read whole spoken words.
 
@@ -76,6 +78,14 @@ Python host, Vosk, and a backend that presses keys in Stella. Write the profile 
 
 Exit test: play a slow game from start to finish by voice in Stella. Record the delay from the end of a word to the action.
 
+**Status: built, exit test not yet run.** The host is in [../host/](../host/). What has been checked so far, all on a Mac:
+
+- The recogniser heard 33 of 33 spell words and 25 of 27 joystick phrases, using three synthetic voices with US, British and Australian accents. Both misses were "halt" heard as "hold fire" by the British and Australian voices, and that alias is gone.
+- A sentence of unrelated chatter triggered nothing.
+- The host acted between 0.2 seconds before and 0.4 seconds after the end of each word. It can be early because Vosk commits to a word before it finishes when the choice is small.
+
+Synthetic voices are clean and patient. A person in a room with a TV on will do worse. Still to do, and they need a person: speak into a real microphone, and let the host press keys in Stella, which macOS will ask permission for.
+
 ### Phase 1: the dongle, driven over USB
 
 Build the transistor stage. Write firmware that takes joystick states over USB serial and sets the pins. Add a serial backend to the host.
@@ -87,6 +97,8 @@ Exit test: the same game, on a real console. Check with a multimeter that a pres
 Firmware sends a token as two nibbles on the direction lines, with fire as the strobe. A small ROM reads it and shows the byte as two hex digits. The ROM can be tested in Stella with the keyboard before the dongle exists.
 
 Exit test: 100 spoken words, 100 correct bytes on screen.
+
+**Status: ROM built and passing in an emulator.** See [../rom/token-test/](../rom/token-test/). All 255 token values read back correctly on NTSC and PAL builds when driven with the host's timing. The exit test itself waits for the dongle.
 
 ### Phase 3: Spell Caster
 
@@ -128,17 +140,19 @@ Exit test: plug in power and the joystick lead, say a word within five seconds o
 
 | Risk | How we find out |
 | --- | --- |
-| Latency feels bad | Measure in phase 0 and again in phase 1. Design Spell Caster around the real number. |
+| Latency feels bad | First numbers are good: under half a second on synthetic speech. Measure again with a person, and again on the console in phase 1. |
 | TV audio triggers the mic | Try a headset mic and a push-to-talk button. Phase 0 will show how bad it is. |
-| Similar words get confused | The profile validator can warn on short or rhyming words. Collect confusions during phase 0. |
+| Similar words get confused | Already seen once, halt against hold. Run each new profile through the host with a recording before trusting it. |
 | A nibble is read mid-change | Fire as strobe and a hold longer than two frames. Verify in phase 2. |
 | ESP-SR is less accurate than Vosk | Build a tier 2 prototype before promising it. If it falls short, tier 1 and the Pi still work. |
 | Power from the joystick port | Unknown budget on pin 7. Use USB power until someone measures it. |
 
 ## Next steps
 
+- [x] Pick a project name. Hey Stella.
+- [x] Phase 0 host: profile loader, Vosk recogniser, emulator and serial backends.
+- [x] Write the data-mode test ROM and check it in an emulator.
 - [ ] Order parts for one dongle. The list is in [hardware.md](hardware.md).
-- [ ] Phase 0 host: profile loader, Vosk recogniser, Stella keyboard backend.
-- [ ] Measure word-to-action latency in Stella.
-- [ ] Write the data-mode test ROM and check it in Stella.
-- [ ] Pick a project name. The repo can be renamed without breaking links.
+- [ ] Play a game by voice in Stella with a real microphone. This is the phase 0 exit test.
+- [ ] Phase 1 firmware: `J` and `T` commands on the ESP32-S3.
+- [ ] Settle the Spell Caster design now that the token path works.

@@ -1,6 +1,7 @@
 ._*
 .DS_Store
 __pycache__/
+*.egg-info/
 *.pyc
 .venv/
 dist/

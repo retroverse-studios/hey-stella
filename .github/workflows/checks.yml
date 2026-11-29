@@ -1,0 +1,39 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  profiles-and-host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate profiles
+        run: python3 tools/validate_profiles.py
+      - name: Host tests
+        working-directory: host
+        run: |
+          pip install pyserial
+          python3 -m unittest discover -s tests -v
+
+  rom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dasm
+        run: sudo apt-get update && sudo apt-get install -y dasm
+      - name: Build the token test ROM
+        working-directory: rom/token-test
+        run: |
+          dasm token-test.asm -f3 -otoken-test.bin
+          dasm token-test.asm -f3 -DPAL=1 -otoken-test-pal.bin
+          test "$(stat -c %s token-test.bin)" = 4096
+          test "$(stat -c %s token-test-pal.bin)" = 4096

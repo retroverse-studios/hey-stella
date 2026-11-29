@@ -34,7 +34,7 @@ The name on the left is what the player says. Use one to four words in lower-cas
 
 `aliases` lists other things the player can say for the same action.
 
-Good words are short, common and sound different from each other. "Left" and "lift" will be confused. Made-up words do not work at all, because the recognisers look words up in a pronunciation dictionary.
+Good words are short, common and sound different from each other. In testing, "halt" was heard as "hold" for British and Australian voices. Made-up words do not work at all, because the recognisers look words up in a pronunciation dictionary. The host warns you at start-up if a word is not in its dictionary.
 
 ## Actions
 
@@ -62,4 +62,12 @@ It prints `ok` or a list of what to fix for each file.
 
 ## Trying it out
 
-The host program that plays a profile through Stella is phase 0 of the [plan](../docs/PLAN.md) and is not written yet. Until then profiles are drafts, and `tested_on` should stay empty.
+The host program in [../host/](../host/) plays a profile. From the `host` folder:
+
+```
+python3 -m heystella space-invaders --input text
+```
+
+That lets you type phrases and see what the joystick would do, with nothing to install. Speaking and driving Stella need a few packages, and [../host/README.md](../host/README.md) has the steps.
+
+The five starter profiles have not been played by a person yet, so their `tested_on` is empty.
