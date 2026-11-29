@@ -1,0 +1,38 @@
+name: Game profile
+description: Suggest voice words for a game, or report a profile that plays badly.
+title: "Profile: "
+labels: ["profile"]
+body:
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      description: Title, and publisher or year if there is more than one game with that name.
+    validations:
+      required: true
+  - type: textarea
+    id: words
+    attributes:
+      label: Words and what they should do
+      description: One per line. Plain English is fine.
+      placeholder: |
+        left - move left until I say stop
+        jump - tap the fire button
+        duck - hold down
+    validations:
+      required: true
+  - type: dropdown
+    id: tested
+    attributes:
+      label: Have you tried it?
+      options:
+        - Not yet
+        - In Stella
+        - On a real console
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Words that were misheard, timing that felt wrong, and so on.

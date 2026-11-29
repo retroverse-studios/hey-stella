@@ -1,0 +1,24 @@
+# "Left" and "right" slide until "stop". "Step left" nudges the cannon one tap.
+
+[game]
+title = "Space Invaders"
+publisher = "Atari"
+year = 1980
+
+[profile]
+author = "michael-borck"
+mode = "joystick"
+port = "left"
+tested_on = []
+notes = "Untested draft."
+
+[defaults]
+tap_ms = 120
+
+[words]
+left = { hold = ["left"] }
+right = { hold = ["right"] }
+stop = { release = "all" }
+fire = { tap = ["fire"], aliases = ["shoot"] }
+"step left" = { tap = ["left"] }
+"step right" = { tap = ["right"] }

@@ -1,0 +1,25 @@
+# Slow and forgiving, so a good first game to play by voice.
+# The fire button drops whatever you are carrying.
+
+[game]
+title = "Adventure"
+publisher = "Atari"
+year = 1980
+
+[profile]
+author = "michael-borck"
+mode = "joystick"
+port = "left"
+tested_on = []
+notes = "Untested draft."
+
+[defaults]
+tap_ms = 150
+
+[words]
+north = { hold = ["up"], aliases = ["up"] }
+south = { hold = ["down"], aliases = ["down"] }
+west = { hold = ["left"], aliases = ["left"] }
+east = { hold = ["right"], aliases = ["right"] }
+stop = { release = "all", aliases = ["wait"] }
+drop = { tap = ["fire"] }

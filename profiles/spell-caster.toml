@@ -1,0 +1,26 @@
+# Data-mode example. The game receives the token, not a joystick movement.
+# The word list is a placeholder until the game design settles in phase 3.
+
+[game]
+title = "Spell Caster"
+publisher = "Retroverse Studios"
+
+[profile]
+author = "michael-borck"
+mode = "data"
+port = "left"
+tested_on = []
+notes = "Homebrew demo for this project. Spell names are real English words so the recognisers can hear them."
+
+[words]
+start = { token = 0x09 }
+yes = { token = 0x07 }
+no = { token = 0x08 }
+ember = { token = 0x10 }
+frost = { token = 0x11 }
+thunder = { token = 0x12 }
+shield = { token = 0x13 }
+mirror = { token = 0x14 }
+shadow = { token = 0x15 }
+heal = { token = 0x16 }
+banish = { token = 0x17 }

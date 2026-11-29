@@ -1,78 +1,144 @@
-# Speech-to-Atari 2600: Project Plan
+# Speech-to-Atari 2600: project plan
 
-Nov 29, 2026 · @Michael Borck
+Revised 2026-11-29. The first draft is in git history at commit `292830b`.
 
-The plan is to build one device and one token format, then reuse them across a voice joystick, a voice-aware homebrew, and a WiFi cart transport. Each phase ends in something that works on its own.
+The goal is a cheap, open, build-it-yourself voice input for the Atari 2600. Say "left" and the console sees a joystick pushed left. It has to work with the games people already own, and it has to give homebrew authors a way to read whole spoken words.
 
-## Core design decision
+## The short version
 
-Define a **voice token**: a one-byte ID per recognised word (for example `01` = left, `02` = fire, `10` = "open"). Everything downstream consumes tokens:
+- One dev board, five transistors and a cut-up extension cable. No custom PCB.
+- The reference board is an ESP32-S3. It starts as a USB-controlled dongle and later runs speech recognition on its own, with the same wiring.
+- Each game gets a small text file that maps spoken words to joystick actions. Anyone can write one and test it in an emulator with no hardware.
+- A homebrew game can go further and receive a one-byte token per word. Spell Caster is the demo for that.
 
-- Joystick mode maps tokens to pin states.
-- Data mode sends the token over the joystick port.
-- PlusROM mode sends the same token over WiFi.
+## Does skipping the custom PCB make sense?
 
-The homebrew game then has one input layer, and the transport is swappable.
+Yes. Here is the reasoning, so it can be checked.
 
-## Phase 1: Voice joystick
+A 2600 joystick is five switches that short a pin to ground. The console pulls each line up to 5V and a game reads them about once per frame, so 60 times a second on NTSC. Nothing on the port is faster than a human thumb. Any microcontroller made this century can keep up with jumper wires on a breadboard.
 
-Goal: say "left" and Pitfall Harry moves. This works with every existing game.
+A PCB would buy neatness and nothing else. It would cost a design, a minimum order, and it would make the project harder to copy. Perfboard or a breadboard does the job. If the design settles and people want a tidy version, a PCB can come later as an optional extra, with the breadboard build kept as the reference.
 
-- **Hardware:** Pi Zero 2 W, a USB or I2S mic, a DE-9 female lead, and five NPN transistors or one ULN2003 to pull the lines low. Power the Pi separately and share ground; do not run it from the port's 5V pin.
-- **Pins:** 1 up, 2 down, 3 left, 4 right, 6 fire, 8 ground.
-- **Software:** Python with Vosk in restricted-grammar mode, limited to about 10 words. This is fast, offline and accurate.
-- **Vocabulary:** directions, fire, stop, plus latching ("go left" holds until "stop").
-- **Stretch:** pitch-to-paddle mode for Kaboom!, which needs a digital potentiometer on pins 5 and 9.
+One part of the circuit does matter. The lines sit at 5V and most cheap boards are 3.3V, so the board should not touch the lines directly. See [hardware.md](hardware.md).
 
-**Exit test:** play a slow game start to finish by voice, and measure word-to-action latency.
+## Design decisions
 
-## Phase 2: Data mode and test ROM
+### Voice tokens
 
-Goal: the Atari displays the ID of the word you said.
+Every recognised word becomes a one-byte token. Everything after the recogniser works on tokens.
 
-- **Same hardware, new firmware mode.** The four direction lines carry a nibble and fire acts as "data valid". Send a byte as two nibbles, each held for two frames, so the game can sample once per frame during VBLANK.
-- **Test ROM:** read SWCHA and INPT4, assemble the byte, and show it as hex digits.
-- **Emulator tip:** because the protocol is just joystick states, the ROM can be tested in Stella by pressing direction and fire combinations before any hardware exists.
+- Joystick mode turns a token into pin states using the game's profile. Existing games work.
+- Data mode sends the token itself to the console over the joystick port. Homebrew games read it.
+- PlusROM mode, later, sends the same token over WiFi to a PlusCart.
 
-**Exit test:** 100 spoken words, 100 correct IDs on screen.
+A homebrew game then has one input routine, and the transport can change underneath it. The format is in [token-spec.md](token-spec.md).
 
-## Phase 3: The game
+### Game profiles
 
-Goal: one small homebrew that only makes sense with voice.
+"Jump" means the fire button in one game and up in another. A profile is a TOML file per game that says what each word does. Profiles are how the community contributes, so they need no hardware and no programming to write. See [../profiles/README.md](../profiles/README.md).
 
-- Keep the vocabulary to 16 to 32 words and keep the design turn-based or slow, so latency does not matter.
-- Strong candidates: a spell-casting duel (say the incantation before the enemy's timer runs out), or a three-room voice adventure with verb and noun pairs.
-- Add a joystick fallback (a menu to pick words) so it is playable in an emulator and by people without the dongle.
+### Where recognition runs
 
-## Phase 4: Second transport and speech out
+Three places, in the order we build them.
 
-- **PlusROM:** add a build that reads tokens from the PlusCart's receive buffer, fed by a small web endpoint that a phone or the Pi posts to. Gopher2600 emulates PlusROM, so this is testable without hardware.
-- **AtariVox:** plug it into the right port for spoken replies. The voice dongle stays on the left port.
+1. **A laptop or a Raspberry Pi, with Vosk.** Vosk takes a plain word list, runs offline, and needs no training. It is the fastest route to something working.
+2. **The ESP32-S3 itself, with Espressif's ESP-SR.** Its MultiNet model recognises up to about 200 command phrases offline. You give it phrases and it does not need training per word, which is what makes community word lists possible on a board this cheap.
+3. **A web page**, later. Recognition in the browser and Web Serial to the dongle would let people try profiles without installing anything.
 
-## Phase 5: Package it
+Things I ruled out, and why:
 
-- Port the firmware to an ESP32-S3 or Pi Pico plus a keyword-spotting model for a self-contained, instant-on dongle.
-- Publish the token spec, the wiring, and the 6502 input routine, so other homebrewers can add voice support.
+- **A trained keyword model on a Pi Pico.** Each vocabulary needs its own recordings and its own training run. That kills per-game word lists.
+- **Fixed-vocabulary voice modules** such as the VC-02, DFRobot DF2301Q or Elechouse V3. They cost a few dollars, but the words are baked in by a vendor tool or trained per speaker. Fine for one game, wrong for a shared library.
+- **Cloud speech.** It adds latency and an account, and the dongle should work in a shed with no WiFi.
 
-## Future work
+## Hardware tiers
 
-- Composite video capture and screen understanding for high-level commands ("grab the key"). A camera pointed at the screen is the alternative, but a capture stick avoids glare and scan-roll problems.
-- Speaker-trained custom wake words.
-- Two-player voice on both ports.
+| Tier | What you need | Rough cost | Recognition runs on |
+| --- | --- | --- | --- |
+| 0 | A computer with a mic and Stella | Free | The computer |
+| 1 | ESP32-S3 board, 5 transistors, cut extension cable | About US$10 | The computer, over USB |
+| 2 | Tier 1 plus an INMP441 microphone | About US$13 | The dongle |
+| Pi | Pi Zero 2 W, USB mic, the same transistor stage | About US$30 | The Pi |
+
+Tier 0 matters most for the community. Someone with a laptop can write a profile for their favourite game tonight.
+
+The Pi tier stays supported because the Python host runs on it unchanged, and plenty of people have a Pi in a drawer. It is no longer the reference build. It costs three times as much and takes half a minute to boot.
+
+Any board with USB serial can run tier 1, including a Pi Pico or an Arduino. The ESP32-S3 is the reference because it is the only cheap one that reaches tier 2.
+
+## Phases
+
+Each phase ends in something that works alone.
+
+### Phase 0: voice to emulator
+
+Python host, Vosk, and a backend that presses keys in Stella. Write the profile loader and the first profiles here.
+
+Exit test: play a slow game from start to finish by voice in Stella. Record the delay from the end of a word to the action.
+
+### Phase 1: the dongle, driven over USB
+
+Build the transistor stage. Write firmware that takes joystick states over USB serial and sets the pins. Add a serial backend to the host.
+
+Exit test: the same game, on a real console. Check with a multimeter that a pressed line reads below 0.4V at the port.
+
+### Phase 2: data mode and a test ROM
+
+Firmware sends a token as two nibbles on the direction lines, with fire as the strobe. A small ROM reads it and shows the byte as two hex digits. The ROM can be tested in Stella with the keyboard before the dongle exists.
+
+Exit test: 100 spoken words, 100 correct bytes on screen.
+
+### Phase 3: Spell Caster
+
+A small original game that needs voice to make sense. A wizard duel. The enemy starts a spell, and you have to say the counter before its timer runs out. See [../rom/README.md](../rom/README.md) for the sketch.
+
+Constraints that shape the design:
+
+- 16 to 32 words, picked to sound different from each other.
+- Spell names must be real English words. Vosk and MultiNet work from a pronunciation dictionary, and they cannot hear "Zarathuk".
+- Turn-based or slow, sized to the latency measured in phases 0 and 1.
+- A joystick fallback that picks words from a menu, so it plays in an emulator and for people without a dongle.
+
+### Phase 4: standalone dongle
+
+Add the I2S microphone. Port recognition to ESP-SR so the dongle works with no computer. Profiles load over USB. Picking a profile needs a decision. A button that cycles through them is the simple answer, and a small web page served by the board is the comfortable one.
+
+Exit test: plug in power and the joystick lead, say a word within five seconds of power-on, and the game responds.
+
+### Phase 5: speech out and a second transport
+
+- **AtariVox.** It goes in the right port and speaks, while the dongle listens on the left port. Spell Caster's enemy can say its spell out loud. AtariVox is a speech synthesiser and a save chip, so it does not overlap with this project. It completes it.
+- **PlusROM.** A build of the game that reads tokens from a PlusCart's receive buffer, fed by a small web endpoint. Gopher2600 emulates PlusROM, so this can be tested without hardware.
+
+### Phase 6: make it easy to copy
+
+- A build guide with photos, written for someone who has never soldered.
+- The token spec and the 6502 input routine published for other homebrew authors.
+- A profile gallery on retroverse.studio, generated from this repo.
+
+## Later
+
+- Paddle games. Pitch or volume to paddle position needs a digital potentiometer on pins 5 and 9.
+- Two players, one dongle per port.
+- Auto-repeat actions such as "rapid fire".
+- Composite video capture, so high-level commands like "grab the key" can look at the screen.
+- The joystick port is the same on the Atari 8-bit computers, the 7800, the Commodore 64 and the Amiga. Joystick mode should work on all of them. Untested.
 
 ## Risks to check early
 
-| Risk | Mitigation |
+| Risk | How we find out |
 | --- | --- |
-| Latency feels bad | Measure in Phase 1; choose the Phase 3 game design around the real number |
-| TV audio triggers the mic | Headset or directional mic, and a push-to-talk option |
-| Nibble read mid-transition | Fire-as-strobe plus two-frame hold; verify in Phase 2 |
+| Latency feels bad | Measure in phase 0 and again in phase 1. Design Spell Caster around the real number. |
+| TV audio triggers the mic | Try a headset mic and a push-to-talk button. Phase 0 will show how bad it is. |
+| Similar words get confused | The profile validator can warn on short or rhyming words. Collect confusions during phase 0. |
+| A nibble is read mid-change | Fire as strobe and a hold longer than two frames. Verify in phase 2. |
+| ESP-SR is less accurate than Vosk | Build a tier 2 prototype before promising it. If it falls short, tier 1 and the Pi still work. |
+| Power from the joystick port | Unknown budget on pin 7. Use USB power until someone measures it. |
 
-## Next step
+## Next steps
 
-Start Phase 1 and Phase 2 together: the test ROM can be written and checked in the emulator while the parts arrive.
-
-- [ ] Order parts: Pi Zero 2 W, mic, DE-9 female lead, ULN2003
-- [ ] Draft the token table (word to one-byte ID)
-- [ ] Write the Pi keyword-spotting script
-- [ ] Write the DASM test ROM and verify it in Stella
+- [ ] Order parts for one dongle. The list is in [hardware.md](hardware.md).
+- [ ] Phase 0 host: profile loader, Vosk recogniser, Stella keyboard backend.
+- [ ] Measure word-to-action latency in Stella.
+- [ ] Write the data-mode test ROM and check it in Stella.
+- [ ] Pick a project name. The repo can be renamed without breaking links.

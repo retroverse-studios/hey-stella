@@ -1,0 +1,21 @@
+name: Validate profiles
+
+on:
+  push:
+    branches: [main]
+    paths: ["profiles/**", "tools/validate_profiles.py", ".github/workflows/validate-profiles.yml"]
+  pull_request:
+    paths: ["profiles/**", "tools/validate_profiles.py", ".github/workflows/validate-profiles.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/validate_profiles.py

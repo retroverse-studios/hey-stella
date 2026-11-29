@@ -1,0 +1,28 @@
+# A starting point for any one-button joystick game.
+# Directions latch until you say "stop". "Tap left" nudges once.
+
+[game]
+title = "Generic joystick"
+
+[profile]
+author = "michael-borck"
+mode = "joystick"
+port = "left"
+tested_on = []
+notes = "Use this when a game has no profile of its own, then copy it and tune the words."
+
+[defaults]
+tap_ms = 150
+
+[words]
+left = { hold = ["left"] }
+right = { hold = ["right"] }
+up = { hold = ["up"] }
+down = { hold = ["down"] }
+stop = { release = "all", aliases = ["halt"] }
+fire = { tap = ["fire"], aliases = ["shoot"] }
+"hold fire" = { hold = ["fire"] }
+"tap left" = { tap = ["left"] }
+"tap right" = { tap = ["right"] }
+"tap up" = { tap = ["up"] }
+"tap down" = { tap = ["down"] }

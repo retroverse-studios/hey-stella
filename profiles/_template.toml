@@ -1,0 +1,31 @@
+# Copy this file, rename it after the game (lower case, hyphens, .toml),
+# and edit. Full guide: profiles/README.md
+# Check your work:  python3 tools/validate_profiles.py
+
+[game]
+title = "Game Title"
+publisher = "Publisher"
+year = 1982
+
+[profile]
+author = "your-github-name"
+mode = "joystick"          # "joystick" for existing games, "data" for homebrew that reads tokens
+port = "left"              # which console port the dongle plugs into
+tested_on = []             # add "stella" or "console" once you have played it this way
+notes = "Anything a player should know."
+
+[defaults]
+tap_ms = 150               # how long a tap holds the button
+
+[words]
+# tap: press, wait tap_ms, let go. Lines that are already held stay held.
+fire = { tap = ["fire"], aliases = ["shoot"] }
+
+# hold: press and keep pressed. Holding left lets go of right, and so on.
+left = { hold = ["left"] }
+right = { hold = ["right"] }
+up = { hold = ["up"] }
+down = { hold = ["down"] }
+
+# release: let go of the named lines, or "all".
+stop = { release = "all" }

@@ -1,0 +1,26 @@
+# Run with "left" or "right", then call "jump" as you reach a pit.
+# The run keeps going through the jump, as it would with a joystick.
+
+[game]
+title = "Pitfall!"
+publisher = "Activision"
+year = 1982
+
+[profile]
+author = "michael-borck"
+mode = "joystick"
+port = "left"
+tested_on = []
+notes = "Untested draft. Jump timing depends on measured latency, so expect to call jumps early."
+
+[defaults]
+tap_ms = 150
+
+[words]
+left = { hold = ["left"] }
+right = { hold = ["right"] }
+stop = { release = "all" }
+jump = { tap = ["fire"], aliases = ["hop"] }
+climb = { hold = ["up"] }
+down = { hold = ["down"], aliases = ["descend"] }
+drop = { tap = ["down"] }
