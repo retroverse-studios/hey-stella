@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hey Stella: voice control for the Atari 2600</title>
-  <meta name="description" content="Say a word and the Atari 2600 sees a joystick move. An open, build-it-yourself voice controller that works with the games you already own.">
+  <meta name="description" content="Play an Atari 2600 game by speaking, or say left and right to the games you already own. An open, build-it-yourself voice controller.">
   <meta property="og:title" content="Hey Stella: voice control for the Atari 2600">
-  <meta property="og:description" content="Say a word and the Atari 2600 sees a joystick move. Open source, about US$10 in parts, no custom circuit board.">
+  <meta property="og:description" content="Play an Atari 2600 game by speaking, or say left and right to the games you already own. Open source, about US$10 in parts.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://heystella.retroverse.studio/">
   <link rel="canonical" href="https://heystella.retroverse.studio/">
@@ -21,6 +21,7 @@
       <a class="wordmark" href="#top">Hey Stella</a>
       <div class="nav-links">
         <a href="play/">Play</a>
+        <a href="#two-ways">Two ways</a>
         <a href="#how">How it works</a>
         <a href="#status">Status</a>
         <a href="#profiles">Add your game</a>
@@ -34,56 +35,103 @@
     <div class="container hero-grid">
       <div>
         <p class="eyebrow">Voice control for the Atari 2600</p>
-        <h1>Say <span class="said">"left"</span>. The Atari sees a joystick move.</h1>
+        <h1>Play an Atari game by <span class="said">speaking</span>.</h1>
         <p class="sub">
-          Hey Stella listens for a handful of words and works the joystick for you.
-          It plugs into the joystick port, so the cartridges you already own work unchanged.
-          The parts cost about US$10 and there is no custom circuit board.
+          Spell Caster is a wizard duel you play out loud. The enemy casts a spell and you say
+          the counter before the timer runs out. It is a real Atari 2600 program, and it runs
+          here in your browser.
         </p>
-
-        <div class="install">
-          <code id="install-cmd">pipx install "heystella[all]"</code>
-          <button type="button" id="copy-btn" class="copy" aria-label="Copy the install command">Copy</button>
-        </div>
         <p class="cta-row">
           <a class="btn" href="play/">Play Spell Caster by voice</a>
-          <a class="btn btn-ghost" href="https://github.com/retroverse-studios/hey-stella">Source on GitHub</a>
-          <a class="btn btn-ghost" href="https://pypi.org/project/heystella/">PyPI</a>
+          <a class="btn btn-ghost" href="#two-ways">Or control the games you own</a>
         </p>
-
+        <p class="sub small-sub">
+          Hey Stella is the open, build-it-yourself voice controller behind it. About US$10 in
+          parts, no custom circuit board, plugged into the joystick port.
+        </p>
         <p class="early">
           <strong>Early days.</strong> The software runs on a computer today. The dongle is
           designed and not yet built, and nothing has been tested on a real console.
         </p>
       </div>
 
-      <div class="demo" id="demo">
-        <p class="demo-title">Try the Pitfall! profile</p>
-        <div class="pad" aria-hidden="true">
-          <span class="line up" data-line="up">up</span>
-          <span class="line left" data-line="left">left</span>
-          <span class="hub"></span>
-          <span class="line right" data-line="right">right</span>
-          <span class="line down" data-line="down">down</span>
-          <span class="line fire" data-line="fire">fire</span>
-        </div>
-        <p class="readout" id="readout" role="status">joystick: released</p>
-        <div class="words" id="words"></div>
-        <form class="say" id="say-form">
-          <label for="say-input">Or type a phrase</label>
-          <div class="say-row">
-            <input id="say-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="jump">
-            <button type="submit">Say</button>
-          </div>
-        </form>
-        <p class="demo-note">This runs in your browser and nothing is listening. It follows the same rules as the real program.</p>
-      </div>
+      <figure class="shot hero-shot">
+        <a href="play/" aria-label="Play Spell Caster in your browser">
+          <img src="spell-caster-title.png" width="640" height="424" alt="Spell Caster's title screen: two wizards facing each other and the words SAY START">
+        </a>
+        <figcaption>The title screen tells you what to do. <a href="play/">Play it now</a></figcaption>
+      </figure>
     </div>
   </header>
 
+  <section id="two-ways" class="alt">
+    <div class="container">
+      <h2>Two ways to use your voice</h2>
+      <div class="ways">
+        <div class="way">
+          <p class="way-number">1</p>
+          <h3>Games that hear words</h3>
+          <p>
+            A new game can be written to listen. The dongle turns each word into a number and
+            sends it down the joystick port, so the game knows you said "frost" and not "ember".
+            Spell Caster works this way.
+          </p>
+          <div class="chain-demo" aria-label="Frost becomes token $11, sent as 0001 0001">
+            <span><small>you say</small>frost</span>
+            <span><small>token</small>$11</span>
+            <span><small>sent as</small>0001 0001</span>
+          </div>
+          <figure class="shot way-shot">
+            <img src="runes.png" width="848" height="312" alt="Spell Caster's eight runes. Top row: a flame, a snowflake, a storm cloud, a skull. Bottom row: a shield, a sunburst, a hand mirror, a heart.">
+            <figcaption>Eight spells. Each is one spoken word and one number.</figcaption>
+          </figure>
+          <p class="cta-row">
+            <a class="btn" href="play/">Play Spell Caster</a>
+            <a class="btn btn-ghost" href="#homebrew">For game makers</a>
+          </p>
+        </div>
+
+        <div class="way">
+          <p class="way-number">2</p>
+          <h3>The games you already own</h3>
+          <p>
+            Say "left" and the console sees a joystick pushed left. Each game has a short list of
+            words, so "jump" presses whatever jumps in that game. No cartridge is changed.
+            Try the words for Pitfall! below.
+          </p>
+          <div class="demo" id="demo">
+            <div class="pad" aria-hidden="true">
+              <span class="line up" data-line="up">up</span>
+              <span class="line left" data-line="left">left</span>
+              <span class="hub"></span>
+              <span class="line right" data-line="right">right</span>
+              <span class="line down" data-line="down">down</span>
+              <span class="line fire" data-line="fire">fire</span>
+            </div>
+            <p class="readout" id="readout" role="status">joystick: released</p>
+            <div class="words" id="words"></div>
+            <form class="say" id="say-form">
+              <label for="say-input">Or type a phrase</label>
+              <div class="say-row">
+                <input id="say-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="jump">
+                <button type="submit">Say</button>
+              </div>
+            </form>
+            <p class="demo-note">Nothing is listening here. It follows the same rules as the real program.</p>
+          </div>
+          <p class="way-install-label">The real program, for your computer and the Stella emulator:</p>
+          <div class="install">
+            <code id="install-cmd">pipx install "heystella[all]"</code>
+            <button type="button" id="copy-btn" class="copy" aria-label="Copy the install command">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="how">
     <div class="container">
-      <h2>How it works</h2>
+      <h2>How the dongle works</h2>
       <ol class="steps">
         <li>
           <h3>You speak</h3>
@@ -102,7 +150,11 @@
           <p>To the 2600 it is an ordinary joystick. No cartridge changes, no console modification.</p>
         </li>
       </ol>
-      <p class="aside">No console? The same program presses keys in the Stella emulator instead.</p>
+      <p class="aside">
+        That is the route for games you already own. For a game that hears words, step two sends
+        a number instead of pressing a direction. No console? The same program presses keys in
+        the Stella emulator.
+      </p>
     </div>
   </section>
 
