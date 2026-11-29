@@ -41,7 +41,7 @@ heystella pitfall --input text
 
 Type `right`, `jump`, `stop` and watch what the joystick would do. Leave off `--input text` to use your voice. More in [host/README.md](host/README.md).
 
-There is also a [landing page](https://retroverse-studios.github.io/hey-stella/) with a demo that runs in the browser.
+There is also a [landing page](https://heystella.retroverse.studio) with a demo that runs in the browser.
 
 ## The token test ROM
 

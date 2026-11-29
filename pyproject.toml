@@ -41,7 +41,7 @@ all = ["heystella[voice,keys,serial]"]
 heystella = "heystella.__main__:main"
 
 [project.urls]
-Homepage = "https://github.com/retroverse-studios/hey-stella"
+Homepage = "https://heystella.retroverse.studio"
 Repository = "https://github.com/retroverse-studios/hey-stella"
 Issues = "https://github.com/retroverse-studios/hey-stella/issues"
 
