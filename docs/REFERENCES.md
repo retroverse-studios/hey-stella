@@ -140,3 +140,4 @@ These are not from any source. We found them by running things, and they are rec
 - A US-English Vosk model heard "halt" in British and Australian synthetic voices as "hold fire". The alias was removed from the generic profile.
 - Vosk acts on a word slightly before it ends when the grammar is small. On clean synthetic speech the host acted between 0.2 seconds before and 0.4 seconds after the end of each word.
 - `tcdrain` on a serial port blocks until the other end reads. The host no longer waits for it.
+- Vosk 0.3.45 on PyPI has no macOS build. 0.3.44 does. The package asks for 0.3.44 or newer so a Mac install works.

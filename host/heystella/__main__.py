@@ -25,6 +25,15 @@ CHUNK = SAMPLE_RATE // 20  # 50 ms of audio
 DONE = object()
 
 
+def version() -> str:
+    from importlib.metadata import PackageNotFoundError, version as installed
+
+    try:
+        return installed("heystella")
+    except PackageNotFoundError:
+        return "(running from a checkout)"
+
+
 def warn_missing(listener) -> None:
     if listener.missing:
         print("These words are not in the speech model and will never be heard: " + ", ".join(listener.missing))
@@ -107,12 +116,15 @@ def main(argv=None) -> int:
     parser.add_argument("--input", default="mic", help="mic, text, or wav:<file>. Default mic")
     parser.add_argument("--model", help="Vosk model name or folder. Default is the small English model")
     parser.add_argument("--list", action="store_true", help="list the profiles and stop")
+    parser.add_argument("--version", action="version", version=f"heystella {version()}")
     args = parser.parse_args(argv)
 
     if args.list or not args.profile:
         for path in profile_paths(PROFILE_DIR):
             if path.stem != "_template":
                 print(path.stem)
+        if not args.list:
+            print("\nPick one, for example: heystella pitfall --input text")
         return 0
 
     try:
@@ -122,21 +134,30 @@ def main(argv=None) -> int:
         return 1
     print(f"{profile.title}: {', '.join(profile.phrases)}")
 
-    listener = None
-    clock = time.monotonic
-    if args.input != "text":
-        from .recognise import VoskListener
+    try:
+        listener = None
+        clock = time.monotonic
+        if args.input != "text":
+            from .recognise import VoskListener
 
-        listener = VoskListener(profile.phrases, args.model)
-        warn_missing(listener)
-    if args.input.startswith("wav:"):
-        clock = lambda: listener.heard_s  # noqa: E731
+            listener = VoskListener(profile.phrases, args.model)
+            warn_missing(listener)
+        if args.input.startswith("wav:"):
+            clock = lambda: listener.heard_s  # noqa: E731
 
-    if args.backend == "print" and args.input.startswith("wav:"):
-        backend = backends.PrintBackend(out=lambda text: print(f"{clock():7.2f}s{text}"))
-    else:
-        backend = backends.make(args.backend, profile.port)
-    engine = Engine(profile, backend, clock)
+        if args.backend == "print" and args.input.startswith("wav:"):
+            backend = backends.PrintBackend(out=lambda text: print(f"{clock():7.2f}s{text}"))
+        else:
+            backend = backends.make(args.backend, profile.port)
+        engine = Engine(profile, backend, clock)
+    except ImportError as error:
+        extra = {"vosk": "voice", "sounddevice": "voice", "pynput": "keys", "serial": "serial"}.get(error.name or "", "all")
+        print(f"That needs an extra package ({error.name}). Install it with: pip install 'heystella[{extra}]'")
+        return 1
+    except (ValueError, OSError) as error:
+        # An unknown backend name, or a serial device that would not open.
+        print(error)
+        return 1
 
     try:
         if args.input == "text":
@@ -150,6 +171,9 @@ def main(argv=None) -> int:
             return 1
     except KeyboardInterrupt:
         print()
+    except ImportError as error:
+        print(f"That needs an extra package ({error.name}). Install it with: pip install 'heystella[voice]'")
+        return 1
     finally:
         engine.release_all()
         backend.close()

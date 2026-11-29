@@ -32,14 +32,16 @@ The dongle is an ESP32-S3 board that costs about US$7, five transistors and a cu
 
 ## Try it now
 
-You need Python 3.11 or newer. Nothing else for this first step.
+You need Python 3.11 or newer.
 
 ```
-cd host
-python3 -m heystella pitfall --input text
+pipx install "heystella[all]"
+heystella pitfall --input text
 ```
 
-Type `right`, `jump`, `stop` and watch what the joystick would do. To use your voice, see [host/README.md](host/README.md).
+Type `right`, `jump`, `stop` and watch what the joystick would do. Leave off `--input text` to use your voice. More in [host/README.md](host/README.md).
+
+There is also a [landing page](https://retroverse-studios.github.io/hey-stella/) with a demo that runs in the browser.
 
 ## The token test ROM
 

@@ -152,6 +152,7 @@ Exit test: plug in power and the joystick lead, say a word within five seconds o
 - [x] Pick a project name. Hey Stella.
 - [x] Phase 0 host: profile loader, Vosk recogniser, emulator and serial backends.
 - [x] Write the data-mode test ROM and check it in an emulator.
+- [x] Publish the host as `heystella` on PyPI and put up a landing page.
 - [ ] Order parts for one dongle. The list is in [hardware.md](hardware.md).
 - [ ] Play a game by voice in Stella with a real microphone. This is the phase 0 exit test.
 - [ ] Phase 1 firmware: `J` and `T` commands on the ESP32-S3.

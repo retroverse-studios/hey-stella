@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hey Stella: voice control for the Atari 2600</title>
+  <meta name="description" content="Say a word and the Atari 2600 sees a joystick move. An open, build-it-yourself voice controller that works with the games you already own.">
+  <meta property="og:title" content="Hey Stella: voice control for the Atari 2600">
+  <meta property="og:description" content="Say a word and the Atari 2600 sees a joystick move. Open source, about US$10 in parts, no custom circuit board.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="stripe" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Main">
+    <div class="container nav-inner">
+      <a class="wordmark" href="#top">Hey Stella</a>
+      <div class="nav-links">
+        <a href="#how">How it works</a>
+        <a href="#status">Status</a>
+        <a href="#profiles">Add your game</a>
+        <a href="#build">Build it</a>
+        <a href="https://github.com/retroverse-studios/hey-stella">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Voice control for the Atari 2600</p>
+        <h1>Say <span class="said">"left"</span>. The Atari sees a joystick move.</h1>
+        <p class="sub">
+          Hey Stella listens for a handful of words and works the joystick for you.
+          It plugs into the joystick port, so the cartridges you already own work unchanged.
+          The parts cost about US$10 and there is no custom circuit board.
+        </p>
+
+        <div class="install">
+          <code id="install-cmd">pipx install "heystella[all]"</code>
+          <button type="button" id="copy-btn" class="copy" aria-label="Copy the install command">Copy</button>
+        </div>
+        <p class="cta-row">
+          <a class="btn" href="https://github.com/retroverse-studios/hey-stella">Source on GitHub</a>
+          <a class="btn btn-ghost" href="https://pypi.org/project/heystella/">PyPI</a>
+        </p>
+
+        <p class="early">
+          <strong>Early days.</strong> The software runs on a computer today. The dongle is
+          designed and not yet built, and nothing has been tested on a real console.
+        </p>
+      </div>
+
+      <div class="demo" id="demo">
+        <p class="demo-title">Try the Pitfall! profile</p>
+        <div class="pad" aria-hidden="true">
+          <span class="line up" data-line="up">up</span>
+          <span class="line left" data-line="left">left</span>
+          <span class="hub"></span>
+          <span class="line right" data-line="right">right</span>
+          <span class="line down" data-line="down">down</span>
+          <span class="line fire" data-line="fire">fire</span>
+        </div>
+        <p class="readout" id="readout" role="status">joystick: released</p>
+        <div class="words" id="words"></div>
+        <form class="say" id="say-form">
+          <label for="say-input">Or type a phrase</label>
+          <div class="say-row">
+            <input id="say-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="jump">
+            <button type="submit">Say</button>
+          </div>
+        </form>
+        <p class="demo-note">This runs in your browser and nothing is listening. It follows the same rules as the real program.</p>
+      </div>
+    </div>
+  </header>
+
+  <section id="how">
+    <div class="container">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>
+          <h3>You speak</h3>
+          <p>A microphone on your computer hears you. Recognition runs offline, with no account and no cloud service.</p>
+        </li>
+        <li>
+          <h3>A profile decides</h3>
+          <p>Each game has a short text file of words. "Jump" is the fire button in Pitfall! and something else in another game.</p>
+        </li>
+        <li>
+          <h3>The dongle presses</h3>
+          <p>A small board and five transistors pull the joystick pins to ground, the same as a switch closing inside a joystick.</p>
+        </li>
+        <li>
+          <h3>The console cannot tell</h3>
+          <p>To the 2600 it is an ordinary joystick. No cartridge changes, no console modification.</p>
+        </li>
+      </ol>
+      <p class="aside">No console? The same program presses keys in the Stella emulator instead.</p>
+    </div>
+  </section>
+
+  <section id="status" class="alt">
+    <div class="container">
+      <h2>What works today</h2>
+      <table class="status">
+        <tbody>
+          <tr><th scope="row">Host program</th><td class="yes">Works</td><td>Hears recorded speech and typed phrases and turns them into joystick actions. Not yet tried with a live microphone.</td></tr>
+          <tr><th scope="row">Recognition</th><td class="yes">Tested</td><td>58 of 60 phrases right across US, British and Australian synthetic voices. The two misses were one word, now removed.</td></tr>
+          <tr><th scope="row">Token test ROM</th><td class="yes">Works</td><td>Reads all 255 token values correctly in an emulator, on NTSC and PAL.</td></tr>
+          <tr><th scope="row">Game profiles</th><td class="part">Drafts</td><td>Five starter profiles. None played by a person yet.</td></tr>
+          <tr><th scope="row">Dongle</th><td class="no">Not built</td><td>Wiring and parts list are written. No firmware yet.</td></tr>
+          <tr><th scope="row">Real console</th><td class="no">Untested</td><td>Nothing has been plugged into a 2600.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="profiles">
+    <div class="container split">
+      <div>
+        <h2>Add your game</h2>
+        <p>
+          A profile says what each spoken word does in one game. Writing one needs no hardware
+          and no programming. Copy the template, list your words, and check it with one command.
+        </p>
+        <p>
+          Words should be short, common and sound different from each other. Made-up words do
+          not work, because the recogniser looks words up in a pronunciation dictionary.
+        </p>
+        <p><a class="btn" href="https://github.com/retroverse-studios/hey-stella/tree/main/profiles">Profile guide</a></p>
+      </div>
+      <pre class="code"><code>[game]
+title = "Space Invaders"
+
+[profile]
+author = "your-name"
+mode = "joystick"
+
+[words]
+left  = { hold = ["left"] }
+right = { hold = ["right"] }
+stop  = { release = "all" }
+fire  = { tap = ["fire"], aliases = ["shoot"] }</code></pre>
+    </div>
+  </section>
+
+  <section id="build" class="alt">
+    <div class="container split">
+      <div>
+        <h2>Build the dongle</h2>
+        <p>
+          A 2600 joystick is five switches, and a game reads them about 60 times a second.
+          Any hobby board on a breadboard keeps up, so there is nothing here to send to a factory.
+        </p>
+        <p>
+          The transistors matter. The joystick lines sit at 5 volts and the board runs at 3.3,
+          and with transistors an unplugged dongle looks like a joystick nobody is touching.
+        </p>
+        <p class="aside">Nobody has built one yet. Treat the list as a plan until the first one works.</p>
+        <p><a class="btn" href="https://github.com/retroverse-studios/hey-stella/blob/main/docs/hardware.md">Wiring and parts</a></p>
+      </div>
+      <table class="parts">
+        <tbody>
+          <tr><td>ESP32-S3 dev board</td><td>US$6 to 9</td></tr>
+          <tr><td>5 NPN transistors and 5 resistors</td><td>under $2</td></tr>
+          <tr><td>9-pin joystick extension cable, cut in half</td><td>$3 to 5</td></tr>
+          <tr><td>Breadboard and wires</td><td>$3</td></tr>
+          <tr class="later"><td>I2S microphone, for running with no computer</td><td>$2 to 3, later</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="homebrew">
+    <div class="container split">
+      <div>
+        <h2>Writing a homebrew game?</h2>
+        <p>
+          A game can receive more than joystick moves. In data mode the dongle will send one byte
+          per spoken word over the joystick port, so your game can tell "ember" from "frost".
+        </p>
+        <p>
+          The reading routine is 81 bytes of 6502 and six bytes of RAM. It ships with a test ROM
+          that shows the last token and a running count.
+        </p>
+        <p>
+          Spell Caster, a wizard duel you play by speaking, is the planned demo. With an AtariVox
+          in the other port the console talks back.
+        </p>
+        <p><a class="btn" href="https://github.com/retroverse-studios/hey-stella/blob/main/docs/token-spec.md">Token spec</a></p>
+      </div>
+      <figure class="shot">
+        <img src="token-test.png" width="640" height="424" alt="The test ROM on screen: the token 12 in yellow and the count 01 in blue">
+        <figcaption>The test ROM after receiving token $12.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>
+        Hey Stella is MIT licensed and made by <a href="https://retroverse.studio">Retroverse Studios</a>.
+        Stella was Atari's codename for the 2600.
+      </p>
+      <p class="small">
+        Atari and Atari 2600 are trademarks of their owner. Stella is also the name of an emulator,
+        which this project works with and is not part of. Pitfall! and Space Invaders belong to their owners.
+        This is a hobby project with no connection to any of them.
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "heystella"
+version = "0.1.0"
+description = "Voice control for the Atari 2600. Say a word and the console sees a joystick move."
+readme = "host/PYPI.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Michael Borck" }]
+keywords = ["atari", "atari-2600", "voice-control", "speech-recognition", "retro", "joystick", "stella", "accessibility"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Games/Entertainment",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: System :: Hardware",
+]
+dependencies = []
+
+[project.optional-dependencies]
+# Speech recognition and a microphone. Vosk 0.3.45 has no macOS build, so the
+# floor stays at 0.3.44, which does.
+voice = ["vosk>=0.3.44", "sounddevice>=0.4"]
+# Press keys in the Stella emulator.
+keys = ["pynput>=1.7"]
+# Talk to the dongle over USB.
+serial = ["pyserial>=3.5"]
+all = ["heystella[voice,keys,serial]"]
+
+[project.scripts]
+heystella = "heystella.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/retroverse-studios/hey-stella"
+Repository = "https://github.com/retroverse-studios/hey-stella"
+Issues = "https://github.com/retroverse-studios/hey-stella/issues"
+
+# The code lives in host/ and the game profiles in profiles/ at the top of the
+# repo, where contributors can find them. The wheel carries both.
+[tool.hatch.build.targets.wheel]
+packages = ["host/heystella"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"profiles" = "heystella/profiles"
+
+[tool.hatch.build.targets.sdist]
+include = ["host/heystella", "host/tests", "host/PYPI.md", "profiles", "LICENSE"]
+exclude = ["**/._*", "**/__pycache__"]

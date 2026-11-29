@@ -14,7 +14,10 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
-PROFILE_DIR = Path(__file__).resolve().parents[2] / "profiles"
+# An installed copy carries the profiles inside the package. A checkout of the
+# repo keeps them in profiles/ at the top, two folders up from here.
+_PACKAGED = Path(__file__).resolve().parent / "profiles"
+PROFILE_DIR = _PACKAGED if _PACKAGED.is_dir() else Path(__file__).resolve().parents[2] / "profiles"
 
 LINES = {"up", "down", "left", "right", "fire"}
 OPPOSITES = [{"left", "right"}, {"up", "down"}]

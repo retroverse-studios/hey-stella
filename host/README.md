@@ -2,27 +2,34 @@
 
 A Python program that hears words and turns them into joystick actions. It runs on a laptop or a Raspberry Pi. This is phase 0 of the [plan](../docs/PLAN.md).
 
+## Install
+
+```
+pipx install "heystella[all]"
+```
+
+or `pip install "heystella[all]"`. Python 3.11 or newer. The package is [heystella on PyPI](https://pypi.org/project/heystella/). On Linux the microphone also needs PortAudio, for example `sudo apt install libportaudio2`.
+
+To work on the code, install your checkout in place from the top of the repo:
+
+```
+python3 -m venv .venv
+.venv/bin/pip install -e ".[all]"
+```
+
 ## Type instead of talking
 
-Needs Python 3.11 or newer and nothing else.
-
 ```
-cd host
-python3 -m heystella --list
-python3 -m heystella pitfall --input text
+heystella --list
+heystella pitfall --input text
 ```
 
-Type a phrase from the profile and press Return. The program prints what the joystick does.
+Type a phrase from the profile and press Return. The program prints what the joystick does. This part needs none of the extra packages, so a plain `pip install heystella` is enough.
 
 ## Use your voice
 
-Install the speech packages. A virtual environment keeps them out of the way.
-
 ```
-cd host
-python3 -m venv .venv
-.venv/bin/pip install -e ".[all]"
-.venv/bin/python -m heystella pitfall
+heystella pitfall
 ```
 
 The first run downloads a 40MB speech model to `~/.cache/vosk`. After that it works offline. Speak a phrase and the program prints the action.
@@ -30,7 +37,7 @@ The first run downloads a 40MB speech model to `~/.cache/vosk`. After that it wo
 ## Drive the Stella emulator
 
 ```
-.venv/bin/python -m heystella pitfall --backend keys
+heystella pitfall --backend keys
 ```
 
 Start the game in Stella, click its window so it has focus, and talk. The host presses Stella's default keys. macOS asks for Accessibility permission for your terminal the first time.
@@ -40,7 +47,7 @@ This has not been tried yet. If you try it, please open an issue and say how it 
 ## Drive the dongle
 
 ```
-.venv/bin/python -m heystella pitfall --backend serial:/dev/tty.usbmodem101
+heystella pitfall --backend serial:/dev/tty.usbmodem101
 ```
 
 The device name will differ on your machine. There is no dongle firmware yet, so this only matters once phase 1 exists.
@@ -48,7 +55,7 @@ The device name will differ on your machine. There is no dongle firmware yet, so
 ## Measure latency from a recording
 
 ```
-.venv/bin/python -m heystella pitfall --input wav:take.wav
+heystella pitfall --input wav:take.wav
 ```
 
 The recording must be 16 kHz, mono, 16-bit. The program prints each phrase with the time it was heard, then how long after the end of each word it acted. Use this to test a new profile for words that get confused.
@@ -72,6 +79,7 @@ say -o take.wav --data-format=LEI16@16000 "right [[slnc 700]] jump [[slnc 700]] 
 ## Tests
 
 ```
+cd host
 python3 -m unittest discover -s tests
 ```
 
