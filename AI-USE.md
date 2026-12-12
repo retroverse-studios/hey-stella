@@ -39,7 +39,7 @@ No AI model writes or changes anything while you play. The speech recognition is
 - In a headless emulator, the token test ROM read all 255 token values and both ROMs held 262 lines a frame on NTSC and 312 on PAL.
 - The recogniser has been tried with synthetic voices only.
 
-Not checked, because each needs a person or a part: a live microphone, a real voice, how the game sounds, whether any profile plays well, a built dongle, and a real console. Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/hey-stella/issues).
+Not checked, because each needs a person or a part: a live microphone, a real voice, how the game sounds, whether any profile plays well, a built dongle, and a real console. Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/hey-stella/issues) or send a pull request.
 
 ## The project history
 
