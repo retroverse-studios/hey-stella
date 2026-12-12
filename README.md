@@ -73,7 +73,7 @@ AtariVox makes the 2600 talk. Hey Stella makes it listen. They use different por
 
 ## How it is made
 
-Michael Borck had the idea for Hey Stella and directs the work. Generative AI models were used all through its development, for brainstorming, for trying out versions, and for writing most of the code, firmware and text. He reviews and approves what is published.
+Michael Borck had the idea for Hey Stella and directs the work. Generative AI models were used all through its development, for brainstorming, for trying out versions, and for writing most of the code, firmware and text. He reviews and approves what is published. [`AI-USE.md`](AI-USE.md) has the full account.
 
 ## Licence
 
