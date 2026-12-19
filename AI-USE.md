@@ -19,6 +19,10 @@ The software half works on a computer. No dongle has been built, and nothing has
 
 I had the idea for Hey Stella and I direct the work. I used the models for brainstorming and for trying out versions. I review and approve what is published. I am a long-time watcher of the scene, not a 2600 expert.
 
+## The song
+
+*Frost for the Ember*, the song on the game's page, is not in the cartridge. Generative AI models wrote its words, from the manual, and made its music and singing. Michael Borck picked it by ear from three takes. [How the song was made](https://third-voice.retroverse.studio/making-of.html) is told in the Third Voice project, which keeps a song for each game.
+
 ## What AI did not make
 
 No AI model writes or changes anything while you play. The speech recognition is a separate, existing engine:
